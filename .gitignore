@@ -1,0 +1,5 @@
+# AoC asks not to redistribute puzzle text or inputs.
+internal/day*/input.txt
+internal/day*/puzzle.md
+
+bin/

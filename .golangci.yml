@@ -1,0 +1,28 @@
+version: "2"
+
+linters:
+  default: all
+  disable:
+    - depguard        # needs an allow-list; standard library first is enforced in review
+    - exhaustruct     # zero values are idiomatic Go
+    - exhaustruct_v5
+    - varnamelen      # short names are idiomatic in small scopes
+    - wsl             # blank-line style; formatters own layout
+    - wsl_v5
+    - nlreturn
+    - gomodguard      # deprecated; gomodguard_v2 replaces it
+  settings:
+    funlen:
+      lines: 40
+      statements: 25
+    cyclop:
+      max-complexity: 10
+  exclusions:
+    presets:
+      - std-error-handling
+      - common-false-positives
+
+formatters:
+  enable:
+    - gofumpt
+    - goimports
