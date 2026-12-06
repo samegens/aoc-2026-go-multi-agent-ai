@@ -19,12 +19,21 @@ type idCount struct {
 
 // SolvePart1 returns the product of the three IDs that occur most often.
 func SolvePart1(_ context.Context, input string) (string, error) {
+	return multiplyTopIDs(input, mostFirst)
+}
+
+// SolvePart2 returns the product of the three IDs that occur least often.
+func SolvePart2(_ context.Context, input string) (string, error) {
+	return multiplyTopIDs(input, leastFirst)
+}
+
+func multiplyTopIDs(input string, order func(a, b idCount) int) (string, error) {
 	ids, err := parseIDs(input)
 	if err != nil {
 		return "", err
 	}
 
-	top, err := selectTop(rankByCount(countIDs(ids)), topCount)
+	top, err := selectTop(rankByCount(countIDs(ids), order), topCount)
 	if err != nil {
 		return "", err
 	}
@@ -32,9 +41,12 @@ func SolvePart1(_ context.Context, input string) (string, error) {
 	return strconv.Itoa(multiplyIDs(top)), nil
 }
 
-// SolvePart2 returns the part 2 answer for the puzzle input.
-func SolvePart2(_ context.Context, _ string) (string, error) {
-	return "", aocerr.ErrNotImplemented
+func mostFirst(a, b idCount) int {
+	return cmp.Compare(b.count, a.count)
+}
+
+func leastFirst(a, b idCount) int {
+	return cmp.Compare(a.count, b.count)
 }
 
 func parseIDs(input string) ([]int, error) {
@@ -60,24 +72,24 @@ func countIDs(ids []int) map[int]int {
 	return counts
 }
 
-func rankByCount(counts map[int]int) []idCount {
+func rankByCount(counts map[int]int, order func(a, b idCount) int) []idCount {
 	ranked := make([]idCount, 0, len(counts))
 	for id, count := range counts {
 		ranked = append(ranked, idCount{id: id, count: count})
 	}
-	slices.SortFunc(ranked, func(a, b idCount) int {
-		return cmp.Compare(b.count, a.count)
-	})
+	slices.SortFunc(ranked, order)
 
 	return ranked
 }
 
 func selectTop(ranked []idCount, n int) ([]idCount, error) {
 	if len(ranked) < n {
-		return nil, fmt.Errorf("need %d distinct IDs, got %d: %w", n, len(ranked), aocerr.ErrInvalidInput)
+		return nil, fmt.Errorf("need %d distinct IDs, got %d: %w",
+			n, len(ranked), aocerr.ErrInvalidInput)
 	}
 	if isTiedAtCutoff(ranked, n) {
-		return nil, fmt.Errorf("tie for place %d at count %d: %w", n, ranked[n-1].count, aocerr.ErrInvalidInput)
+		return nil, fmt.Errorf("tie for place %d at count %d: %w",
+			n, ranked[n-1].count, aocerr.ErrInvalidInput)
 	}
 
 	return ranked[:n], nil
