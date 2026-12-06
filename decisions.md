@@ -9,9 +9,19 @@
   `func(ctx context.Context, input string) (string, error)`.**
   Uniform registry, cancellable with Ctrl+C via `signal.NotifyContext`, answers of any type as text.
 - **`main` only wires a testable `run(ctx, args, stdout) error`.** The CLI is tested without a process.
+- **Unit tests never touch the file system; I/O is injected.** `app` holds
+  `readFile func(name string) ([]byte, error)`; `main` passes `os.ReadFile`, tests a fake, and
+  one test covers `os.ReadFile` with a real file. Fast, isolated tests that state intent. A
+  function beats `fs.FS`, which rejects absolute paths.
 - **Answers on stdout, errors on stderr, non-zero exit code on failure.** Plays well with scripts.
 - **`input.txt` and `puzzle.md` are gitignored.** AoC asks not to redistribute them.
 - **golangci-lint with `default: all` and a few documented disables.** Strict by default.
+- **funlen skips `_test.go` files.** Table-driven tests are mandatory, and their case tables are
+  data, not logic, so they routinely pass 40 lines.
+- **gosec G703 (path traversal) is excluded for `cmd/solve` only.** Reading the path the user
+  passes is the CLI's purpose; plain `os.ReadFile` beats indirection that only silences the check.
+- **The tester runs golangci-lint on its test files.** The coder may not edit tests, so lint
+  issues in tests must be fixed at the source.
 - **GitHub Actions CI: one job with lint, `go test -race` and build, on push to main and on PRs.**
   Go version comes from `go.mod` and golangci-lint matches the local version, so CI and local agree.
   Actions are pinned to major versions for readability; the token is read-only.

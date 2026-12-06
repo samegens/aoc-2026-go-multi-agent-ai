@@ -30,19 +30,22 @@ go run ./cmd/solve 07 internal/day07/input.txt    # solve without building
 
 ## Layout
 
-- `cmd/solve/`: the CLI. `main.go` calls a testable `run`; `days.go` maps day numbers to solvers.
+- `cmd/solve/`: the CLI. `main.go` calls a testable `run` in `run.go`; `days.go` maps day
+  numbers to solvers.
 - `internal/dayNN/`: the day's solver plus handoff files:
   `puzzle.md` (user) → `spec.md` (po) → `design.md` (architect) → `review.md` (reviewer);
   `input.txt` (user).
 - `docs/architecture.md`, `docs/adr/`: system design.
-- `.github/workflows/ci.yml`: Markdown lint and `go build ./...` on push to main and on PRs.
-  Go lint and `go test -race ./...` are commented out until the first Go package exists.
+- `.github/workflows/ci.yml`: Go lint, Markdown lint, `go test -race ./...` and `go build ./...`
+  on push to main and on PRs.
 
 ## Code conventions
 
 - Each day exports only `SolvePart1` and `SolvePart2`:
   `func(ctx context.Context, input string) (string, error)`.
 - TDD; table-driven tests in `package dayNN_test` with `// Arrange`, `// Act`, `// Assert`.
+- Unit tests never touch the file system: inject I/O as a dependency and cover the real
+  implementation with a single test.
 - Minimal exported surface. Exported identifiers get a one-line doc comment about their contract;
   no other comments unless they explain a non-obvious *why*.
 - Follow Effective Go and the Google Go Style Guide. Names: MixedCaps; upper case only to export.
@@ -62,5 +65,6 @@ go run ./cmd/solve 07 internal/day07/input.txt    # solve without building
 
 ## Status
 
-- Agents, skills and lint config are in place. Next: run `/aoc-bootstrap`.
+- Architecture and ADRs done; CI runs all checks. Next: delete `cmd/solve/` and rerun
+  `/aoc-bootstrap` so the CLI injects `readFile`. Then `/aoc-day day01`.
 - Decisions: [decisions.md](decisions.md). To-dos: [todo.md](todo.md).
