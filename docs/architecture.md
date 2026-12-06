@@ -67,7 +67,8 @@ func days() map[int]day // one line per day: 7: {day07.SolvePart1, day07.SolvePa
 
 ```go
 type app struct {
-    days map[int]day
+    days     map[int]day
+    readFile func(name string) ([]byte, error)
 }
 
 func (a app) run(ctx context.Context, args []string, stdout io.Writer) error
@@ -79,22 +80,25 @@ func (a app) run(ctx context.Context, args []string, stdout io.Writer) error
 2. `parseDay`: strip an optional `day` prefix and parse the number, so `07`, `7` and `day07`
    all mean day 7. Anything else is `errUsage`.
 3. Look the day up in `a.days`, else `errUnknownDay`.
-4. Read the file with `os.ReadFile`; wrap the error with the path.
+4. Read the file through `a.readFile`; wrap the error with the path.
 5. Run part 1 and print `Part 1: <answer>`, then run part 2 and print `Part 2: <answer>`.
    Part 1 prints before part 2 runs, so a part 1 answer is visible while part 2 is unsolved.
+   A solver error is wrapped with the part (`part 2: ...`) and returned; nothing runs after it.
 
 `main.go` only wires: `main` calls `os.Exit(runMain())`. `runMain` creates the context with
-`signal.NotifyContext(ctx, os.Interrupt)`, defers `stop`, calls `app{days: days()}.run` with
-`os.Args[1:]` and `os.Stdout`, and returns the exit code. The split keeps `os.Exit` out of the
-function with the `defer`.
+`signal.NotifyContext(ctx, os.Interrupt)`, defers `stop`, calls
+`app{days: days(), readFile: os.ReadFile}.run` with `os.Args[1:]` and `os.Stdout`, prints any
+error to stderr and returns the exit code. The split keeps `os.Exit` out of the function with
+the `defer`.
 
 ## Error handling and exit codes
 
 See [ADR 0004](adr/0004-errors-and-exit-codes.md).
 
-- Errors are package-level sentinels (`errUsage`, `errUnknownDay`, `errInvalidInput`,
-  `errNotImplemented`) wrapped with `fmt.Errorf("...: %w", err)` to add context such as the
-  day or path. Tests match them with `errors.Is`.
+- Errors are unexported package-level sentinels wrapped with `fmt.Errorf("...: %w", err)` to
+  add context such as the day or path. Tests match them with `errors.Is`.
+- `cmd/solve` owns `errUsage` and `errUnknownDay`. Each day declares its own `errInvalidInput`
+  and `errNotImplemented`; the CLI prints them without inspecting them.
 - Answers go to stdout; errors go to stderr as `solve: <error>`. `errUsage` also prints
   `usage: solve <day> <input-file>`.
 - Exit code `0` on success, `1` on any error, including cancellation.
@@ -107,8 +111,9 @@ See [ADR 0005](adr/0005-testing-strategy.md).
 - Table-driven tests with `t.Run`, `t.Parallel()` and `// Arrange`, `// Act`, `// Assert`.
 - Days: black-box tests in `package dayNN_test` through `SolvePart1` and `SolvePart2`, using
   the puzzle examples from `spec.md`, plus a case for malformed input.
-- CLI: tests in `package main` through `app.run` with a fake registry of stub solvers, a
-  `bytes.Buffer` for stdout, `t.TempDir()` for input files and `t.Context()`. Cases: both parts
-  printed, `07` and `day07`, unknown day, missing file, wrong argument count, solver error.
-  `main` and `runMain` stay untested wiring.
+- CLI: tests in `package main` through `app.run` with a fake registry of stub solvers, a fake
+  `readFile`, a `bytes.Buffer` for stdout and `t.Context()`. Cases: both parts printed, `07`
+  and `day07`, unknown day, missing file (the fake returns an error wrapping `fs.ErrNotExist`),
+  wrong argument count, solver error. One separate test reads a real file from `t.TempDir()`
+  through `os.ReadFile`. `main` and `runMain` stay untested wiring.
 - CI runs `go test -race ./...`, golangci-lint, markdownlint and `go build ./...`.

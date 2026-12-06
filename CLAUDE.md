@@ -65,6 +65,6 @@ go run ./cmd/solve 07 internal/day07/input.txt    # solve without building
 
 ## Status
 
-- Architecture and ADRs done; CI runs all checks. Next: delete `cmd/solve/` and rerun
-  `/aoc-bootstrap` so the CLI injects `readFile`. Then `/aoc-day day01`.
+- Bootstrap done: architecture, ADRs and the `solve` CLI with injected `readFile`, approved in
+  `cmd/solve/review.md`; CI runs all checks. Next: `/aoc-day day01`.
 - Decisions: [decisions.md](decisions.md). To-dos: [todo.md](todo.md).

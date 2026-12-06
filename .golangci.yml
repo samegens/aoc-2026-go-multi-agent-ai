@@ -21,6 +21,10 @@ linters:
     presets:
       - std-error-handling
       - common-false-positives
+    rules:
+      - path: _test\.go
+        linters:
+          - funlen        # table-driven test cases are data, not logic
 
 formatters:
   enable:

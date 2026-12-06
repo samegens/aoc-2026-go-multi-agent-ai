@@ -9,8 +9,10 @@ never edits tests. Tests must therefore pin behaviour through a stable surface, 
 
 - Day tests are black-box, in `package dayNN_test`, through `SolvePart1` and `SolvePart2`.
   They use the puzzle examples from `spec.md` and at least one malformed-input case.
-- CLI tests are in `package main` through `app.run` with a fake registry, a `bytes.Buffer`,
-  `t.TempDir()` input files and `t.Context()`.
+- CLI tests are in `package main` through `app.run` with a fake registry, a fake `readFile`
+  (fixed content, or an error wrapping `fs.ErrNotExist` for a missing file), a `bytes.Buffer`
+  and `t.Context()`. One separate test reads a real file from `t.TempDir()` through
+  `os.ReadFile`.
 - All tests are table-driven with `t.Run`, call `t.Parallel()` and mark
   `// Arrange`, `// Act`, `// Assert`.
 - Errors are matched with `errors.Is`; answers are compared as strings.

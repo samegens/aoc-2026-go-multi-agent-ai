@@ -18,8 +18,6 @@
 - **golangci-lint with `default: all` and a few documented disables.** Strict by default.
 - **funlen skips `_test.go` files.** Table-driven tests are mandatory, and their case tables are
   data, not logic, so they routinely pass 40 lines.
-- **gosec G703 (path traversal) is excluded for `cmd/solve` only.** Reading the path the user
-  passes is the CLI's purpose; plain `os.ReadFile` beats indirection that only silences the check.
 - **The tester runs golangci-lint on its test files.** The coder may not edit tests, so lint
   issues in tests must be fixed at the source.
 - **GitHub Actions CI: one job with lint, `go test -race` and build, on push to main and on PRs.**
