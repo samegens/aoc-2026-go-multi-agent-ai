@@ -47,3 +47,6 @@
   markdownlint-cli2 version that the CI action uses, so both agree.
 - **Feedback improves the instructions, not the output.** Output is rolled back and regenerated, so
   every agent picks up a correction on every later run.
+- **The po, architect and tester run markdownlint on the files they write, before handing off.**
+  The writer fixes its own warnings, so the reviewer doesn't spend a loop on them. They get the
+  Bash tool for this; their instructions limit it to that one command.
