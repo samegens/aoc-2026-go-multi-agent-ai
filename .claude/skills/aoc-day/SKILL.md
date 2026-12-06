@@ -15,8 +15,9 @@ Run each step with the named subagent. Pass the day, part and file paths, not co
    If not, stop and ask the user.
 1. **po**: write or extend `spec.md` for this part.
 2. **architect**: write or extend `design.md`.
-3. **tester**: failing tests for this part. Confirm they fail.
-4. **coder**: make them pass; register the day in `cmd/solve/days.go` if missing.
+3. **tester**: write or extend `tests.md` for this part.
+4. **coder**: build this part with TDD from `tests.md`, one case at a time; register the day in
+   `cmd/solve/days.go` if missing.
 5. **reviewer** → save its output to `internal/$day/review.md`. If not `APPROVED`,
    send the findings to **coder**, then run **reviewer** again. Max 2 loops; then stop and report.
 6. If `internal/$day/input.txt` is missing, stop and ask the user. Otherwise run

@@ -33,7 +33,8 @@ go run ./cmd/solve 07 internal/day07/input.txt    # solve without building
 - `cmd/solve/`: the CLI. `main.go` calls a testable `run` in `run.go`; `days.go` maps day
   numbers to solvers.
 - `internal/dayNN/`: the day's solver plus handoff files:
-  `puzzle.md` (user) → `spec.md` (po) → `design.md` (architect) → `review.md` (reviewer);
+  `puzzle.md` (user) → `spec.md` (po) → `design.md` (architect) → `tests.md` (tester) →
+  `review.md` (reviewer);
   `input.txt` (user).
 - `docs/architecture.md`, `docs/adr/`: system design.
 - `.github/workflows/ci.yml`: Go lint, Markdown lint, `go test -race ./...` and `go build ./...`
@@ -43,7 +44,8 @@ go run ./cmd/solve 07 internal/day07/input.txt    # solve without building
 
 - Each day exports only `SolvePart1` and `SolvePart2`:
   `func(ctx context.Context, input string) (string, error)`.
-- TDD; table-driven tests in `package dayNN_test` with `// Arrange`, `// Act`, `// Assert`.
+- TDD: the tester plans the cases in `tests.md`, the coder writes tests and code one case at a
+  time. Table-driven tests in `package dayNN_test` with `// Arrange`, `// Act`, `// Assert`.
 - Unit tests never touch the file system: inject I/O as a dependency and cover the real
   implementation with a single test.
 - Minimal exported surface. Exported identifiers get a one-line doc comment about their contract;

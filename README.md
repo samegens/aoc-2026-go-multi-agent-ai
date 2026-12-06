@@ -13,8 +13,8 @@ has one job and limited tools. Agents hand off through files, not chat context.
 | --- | --- | --- | --- |
 | `po` | sonnet | Product owner: turns the puzzle into acceptance criteria | `spec.md` |
 | `architect` | opus | Tech lead: system design and per-day design; no code | `docs/`, `design.md` |
-| `tester` | sonnet | Writes failing tests (TDD red); never touches production code | `*_test.go` |
-| `coder` | opus | Makes the tests pass with minimal code, then refactors; never edits tests | `*.go` |
+| `tester` | sonnet | Test plan: every case with fixed inputs and expected results; no code | `tests.md` |
+| `coder` | opus | TDD per planned case: failing test, minimal code, refactor | `*.go` |
 | `reviewer` | opus | Read-only review against spec, design and linter; reports findings or `APPROVED` | `review.md` |
 
 Agent definitions live in [`.claude/agents/`](.claude/agents/).
@@ -38,6 +38,7 @@ internal/dayNN/
   input.txt    you: your puzzle input (gitignored)
   spec.md      po
   design.md    architect
+  tests.md     tester
   review.md    reviewer
 ```
 

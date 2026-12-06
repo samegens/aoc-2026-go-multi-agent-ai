@@ -18,8 +18,10 @@
 - **golangci-lint with `default: all` and a few documented disables.** Strict by default.
 - **funlen skips `_test.go` files.** Table-driven tests are mandatory, and their case tables are
   data, not logic, so they routinely pass 40 lines.
-- **The tester runs golangci-lint on its test files.** The coder may not edit tests, so lint
-  issues in tests must be fixed at the source.
+- **The tester writes the test plan `tests.md`; the coder writes tests and code one case at a
+  time.** Real red-green-refactor steps, and one agent owns, lints and refactors all Go code.
+  Fixed inputs and expected results from `spec.md` keep the tests independent of the coder;
+  the reviewer checks the tests against the plan.
 - **GitHub Actions CI: one job with lint, `go test -race` and build, on push to main and on PRs.**
   Go version comes from `go.mod` and golangci-lint matches the local version, so CI and local agree.
   Actions are pinned to major versions for readability; the token is read-only.

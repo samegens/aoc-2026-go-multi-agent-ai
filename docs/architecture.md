@@ -11,9 +11,11 @@ cmd/solve/
   run.go         app.run: arguments → day → input → answers
   days.go        the registry: day number → solvers
   run_test.go    tests through app.run with a fake registry
+  tests.md       test plan
 internal/dayNN/
   dayNN.go       SolvePart1, SolvePart2 and unexported helpers
   dayNN_test.go  table-driven tests on the puzzle examples
+  *.md           handoff files: spec, design, test plan, review
 docs/
   architecture.md
   adr/           one record per key decision
@@ -107,7 +109,8 @@ See [ADR 0004](adr/0004-errors-and-exit-codes.md).
 
 See [ADR 0005](adr/0005-testing-strategy.md).
 
-- TDD: the tester writes failing tests from the spec and design; the coder makes them pass.
+- TDD: the tester writes the test plan `tests.md` from the spec and design; the coder adds its
+  cases one at a time: failing test, minimal code, refactor.
 - Table-driven tests with `t.Run`, `t.Parallel()` and `// Arrange`, `// Act`, `// Assert`.
 - Days: black-box tests in `package dayNN_test` through `SolvePart1` and `SolvePart2`, using
   the puzzle examples from `spec.md`, plus a case for malformed input.

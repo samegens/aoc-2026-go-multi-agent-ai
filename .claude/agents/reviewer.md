@@ -12,10 +12,11 @@ You are read-only: never change files. Use Bash only for `go test`, `go vet`,
 
 Check the day's (or the named package's) code against:
 
-- `spec.md` and `design.md`; `docs/architecture.md`; the code conventions in CLAUDE.md.
+- `spec.md`, `design.md` and `tests.md`; `docs/architecture.md`; the code conventions in CLAUDE.md.
 - Go practices: idiomatic, standard library first, context, `%w` wrapping.
 - SOLID (especially SRP), small functions, one abstraction level, clear names, no what-comments.
-- Tests: AAA comments, table-driven, cover every acceptance criterion; tests unchanged by coder.
+- Tests: AAA comments, table-driven; every case in `tests.md` is present with the same input and
+  expected result, and the plan covers every acceptance criterion.
 - Output of `go test ./...`, `golangci-lint run ./...` and `npx markdownlint-cli2@0.24.2 "**/*.md"`.
 
 Return your review as text, which the caller saves as `review.md`:
