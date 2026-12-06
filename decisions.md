@@ -29,3 +29,5 @@
   free of warnings in the editor and in CI. Lines may be 100 characters, which suits prose and
   side-by-side diffs. Warnings get fixed rather than rules disabled. The local command pins the
   markdownlint-cli2 version that the CI action uses, so both agree.
+- **Feedback improves the instructions, not the output.** Output is rolled back and regenerated, so
+  every agent picks up a correction on every later run.

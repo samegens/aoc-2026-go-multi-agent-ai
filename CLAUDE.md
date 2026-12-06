@@ -56,6 +56,9 @@ go run ./cmd/solve 07 internal/day07/input.txt    # solve without building
 - `/aoc-bootstrap`: one-time system design and the `solve` CLI.
 - `/aoc-day dayNN [part]`: po → architect → tester → coder → reviewer, then run `solve`.
 - Agents: `.claude/agents/`. Skills: `.claude/skills/`.
+- Feedback goes into the instructions, not the output. When the user disagrees or wants a change,
+  first find the instruction that caused it (CLAUDE.md, agents, skills, configs) and change that.
+  The user rolls back the output and reruns the command. Edit output only when asked.
 
 ## Status
 
