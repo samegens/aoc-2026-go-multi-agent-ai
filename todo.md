@@ -6,6 +6,6 @@
 ## Later
 - [ ] Fetch input with the user's session cookie.
 - [ ] Benchmarks per day.
-- [ ] CI workflow for lint and test.
+- [ ] Dependabot for Go modules and GitHub Actions.
 - [ ] Generate the day scaffold from a template.
 - [ ] Shared `internal/parse` package once two or more days need the same parsing.

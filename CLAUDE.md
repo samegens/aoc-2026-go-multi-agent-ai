@@ -20,7 +20,7 @@ Go 1.27, standard library first, golangci-lint v2 (`.golangci.yml`).
 ## Commands
 
 ```bash
-go test ./...                                     # TDD loop
+go test ./...                                     # TDD loop (CI adds -race)
 golangci-lint run ./...                           # lint and format check
 golangci-lint fmt ./...                           # format
 go build -o bin/solve ./cmd/solve                 # build the tool
@@ -33,6 +33,7 @@ go run ./cmd/solve 07 internal/day07/input.txt    # solve without building
 - `internal/dayNN/`: the day's solver plus handoff files:
   `puzzle.md` (user) → `spec.md` (po) → `design.md` (architect) → `review.md` (reviewer); `input.txt` (user).
 - `docs/architecture.md`, `docs/adr/`: system design.
+- `.github/workflows/ci.yml`: lint, `go test -race ./...` and `go build ./...` on push to main and on PRs.
 
 ## Code conventions
 

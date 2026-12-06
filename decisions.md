@@ -11,6 +11,9 @@
 - **Answers on stdout, errors on stderr, non-zero exit code on failure.** Plays well with scripts.
 - **`input.txt` and `puzzle.md` are gitignored.** AoC asks not to redistribute them.
 - **golangci-lint with `default: all` and a few documented disables.** Strict by default.
+- **GitHub Actions CI: one job with lint, `go test -race` and build, on push to main and on PRs.**
+  Go version comes from `go.mod` and golangci-lint matches the local version, so CI and local agree.
+  Actions are pinned to major versions for readability; the token is read-only.
 - **Doc comments only on a minimal exported surface, describing the contract.** Satisfies the linter
   without comments that explain what code does.
 - **Agents hand off through files in the day folder.** Subagents don't share context.

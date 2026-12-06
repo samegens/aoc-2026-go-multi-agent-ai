@@ -15,5 +15,5 @@ Run each step with the named subagent. Pass file paths, not context.
    exit code 1; `run`; an empty registry in `days.go`).
 5. **reviewer** → save its output to `cmd/solve/review.md`. If not `APPROVED`,
    send the findings to **coder** and run **reviewer** again. Max 2 loops; then stop and report.
-6. Run `go test ./...`, `golangci-lint run ./...` and `go build -o bin/solve ./cmd/solve`.
+6. Run the CI checks: `golangci-lint run ./...`, `go test -race ./...`, `go build ./...`.
    Update CLAUDE.md status and todo.md. Report what was created. Never stage or commit.
