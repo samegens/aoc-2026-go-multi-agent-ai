@@ -1,6 +1,7 @@
 # To-do
 
 - [ ] Run `/aoc-bootstrap` (system design, `solve` CLI).
+- [ ] Re-enable golangci-lint and `go test -race` in `.github/workflows/ci.yml` once `cmd/solve` exists.
 - [ ] Day 1 with `/aoc-day day01`.
 
 ## Later

@@ -16,11 +16,13 @@ jobs:
       - uses: actions/setup-go@v7
         with:
           go-version-file: go.mod
-      - uses: golangci/golangci-lint-action@v9
-        with:
-          version: v2.15.0
+      # Disabled until the first Go package exists: golangci-lint fails with no Go files.
+      # - uses: golangci/golangci-lint-action@v9
+      #   with:
+      #     version: v2.15.0
       - uses: DavidAnson/markdownlint-cli2-action@v25
         with:
           globs: "**/*.md"
-      - run: go test -race ./...
+      # Disabled until the first Go package exists: go test fails with no packages.
+      # - run: go test -race ./...
       - run: go build ./...
