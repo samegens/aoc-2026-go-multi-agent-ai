@@ -35,8 +35,8 @@ go run ./cmd/solve 07 internal/day07/input.txt    # solve without building
   `puzzle.md` (user) → `spec.md` (po) → `design.md` (architect) → `review.md` (reviewer);
   `input.txt` (user).
 - `docs/architecture.md`, `docs/adr/`: system design.
-- `.github/workflows/ci.yml`: Go and Markdown lint, `go test -race ./...` and `go build ./...`
-  on push to main and on PRs.
+- `.github/workflows/ci.yml`: Markdown lint and `go build ./...` on push to main and on PRs.
+  Go lint and `go test -race ./...` are commented out until the first Go package exists.
 
 ## Code conventions
 
