@@ -33,8 +33,7 @@ go run ./cmd/solve 07 internal/day07/input.txt    # solve without building
 - `cmd/solve/`: the CLI. `main.go` calls a testable `run` in `run.go`; `days.go` maps day
   numbers to solvers.
 - `internal/dayNN/`: the day's solver plus handoff files:
-  `puzzle.md` (user) → `spec.md` (po) → `design.md` (architect) → `tests.md` (tester) →
-  `review.md` (reviewer);
+  `puzzle.md` (user) → `spec.md` (po) → `tests.md` (tester) → `review.md` (reviewer);
   `input.txt` (user).
 - `internal/aocerr/`: errors shared by all days, so black-box tests can match them.
 - `docs/architecture.md`, `docs/adr/`: system design.
@@ -46,6 +45,9 @@ go run ./cmd/solve 07 internal/day07/input.txt    # solve without building
 - Each day exports only `SolvePart1` and `SolvePart2`:
   `func(ctx context.Context, input string) (string, error)`.
   Errors come from `internal/aocerr`; the tester names new ones in `tests.md`, the coder adds them.
+- Each part must finish within 10 seconds. Solvers check `ctx.Err()` in their loops, so the
+  deadline stops a slow solution while it runs instead of after it finishes.
+- No upfront day design: it emerges through TDD. The architect only designs the system.
 - TDD: the tester plans the cases in `tests.md`, the coder writes tests and code one case at a
   time. Table-driven tests in `package dayNN_test` with `// Arrange`, `// Act`, `// Assert`.
 - Unit tests never touch the file system: inject I/O as a dependency and cover the real
@@ -61,7 +63,7 @@ go run ./cmd/solve 07 internal/day07/input.txt    # solve without building
 ## Workflow
 
 - `/aoc-bootstrap`: one-time system design and the `solve` CLI.
-- `/aoc-day dayNN [part]`: po → architect → tester → coder → reviewer, then run `solve`.
+- `/aoc-day dayNN [part]`: po → tester → coder → reviewer, then run `solve`.
 - Agents: `.claude/agents/`. Skills: `.claude/skills/`.
 - Feedback goes into the instructions, not the output. When the user disagrees or wants a change,
   first find the instruction that caused it (CLAUDE.md, agents, skills, configs) and change that.

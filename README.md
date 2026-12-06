@@ -12,10 +12,10 @@ has one job and limited tools. Agents hand off through files, not chat context.
 | Agent | Model | Role | Writes |
 | --- | --- | --- | --- |
 | `po` | sonnet | Product owner: turns the puzzle into acceptance criteria | `spec.md` |
-| `architect` | opus | Tech lead: system design and per-day design; no code | `docs/`, `design.md` |
+| `architect` | opus | Tech lead: system design; no code | `docs/` |
 | `tester` | sonnet | Test plan: every case with fixed inputs and expected results; no code | `tests.md` |
 | `coder` | opus | TDD per planned case: failing test, minimal code, refactor | `*.go` |
-| `reviewer` | opus | Read-only review against spec, design and linter; reports findings or `APPROVED` | `review.md` |
+| `reviewer` | opus | Read-only review against spec, test plan and linter; reports findings or `APPROVED` | `review.md` |
 
 Agent definitions live in [`.claude/agents/`](.claude/agents/).
 
@@ -25,7 +25,7 @@ Two skills in [`.claude/skills/`](.claude/skills/) chain the agents:
 
 - `/aoc-bootstrap` (once): architect → user approval → tester → coder → reviewer.
   Builds the `solve` CLI and [`docs/architecture.md`](docs/architecture.md).
-- `/aoc-day dayNN [part]`: po → architect → tester → coder → reviewer, then runs `solve`
+- `/aoc-day dayNN [part]`: po → tester → coder → reviewer, then runs `solve`
   on the day's input.
 
 The reviewer loops back to the coder at most twice; after that the run stops for a human.
@@ -37,7 +37,6 @@ internal/dayNN/
   puzzle.md    you: the puzzle text (gitignored)
   input.txt    you: your puzzle input (gitignored)
   spec.md      po
-  design.md    architect
   tests.md     tester
   review.md    reviewer
 ```

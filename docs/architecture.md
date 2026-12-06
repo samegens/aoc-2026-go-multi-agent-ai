@@ -15,7 +15,7 @@ cmd/solve/
 internal/dayNN/
   dayNN.go       SolvePart1, SolvePart2 and unexported helpers
   dayNN_test.go  table-driven tests on the puzzle examples
-  *.md           handoff files: spec, design, test plan, review
+  *.md           handoff files: spec, test plan, review
 internal/aocerr/
   aocerr.go      errors shared by all days
 docs/
@@ -41,9 +41,11 @@ func SolvePart2(ctx context.Context, input string) (string, error)
 
 - `input` is the file content, unchanged. Each day parses it and tolerates a trailing newline.
 - The answer is text, so numbers of any size and string answers fit the same signature.
-- Malformed input returns a wrapped sentinel error (`errInvalidInput`), never a panic.
-- Long-running loops check `ctx.Err()` and return it, so Ctrl+C stops a slow solver.
-- Until part 2 is solved, `SolvePart2` returns `errNotImplemented`.
+- Malformed input returns a wrapped `aocerr.ErrInvalidInput`, never a panic.
+- Each part has 10 seconds: `run` gives each solver a context with that deadline. Solvers check
+  `ctx.Err()` in their loops and return it, so the deadline or Ctrl+C stops a slow solver while
+  it runs.
+- Until part 2 is solved, `SolvePart2` returns `aocerr.ErrNotImplemented`.
 
 ## The `solve` CLI and its registry
 
@@ -114,7 +116,7 @@ See [ADR 0004](adr/0004-errors-and-exit-codes.md) and
 
 See [ADR 0005](adr/0005-testing-strategy.md).
 
-- TDD: the tester writes the test plan `tests.md` from the spec and design; the coder adds its
+- TDD: the tester writes the test plan `tests.md` from the spec; the coder adds its
   cases one at a time: failing test, minimal code, refactor.
 - Table-driven tests with `t.Run`, `t.Parallel()` and `// Arrange`, `// Act`, `// Assert`.
 - Days: black-box tests in `package dayNN_test` through `SolvePart1` and `SolvePart2`, using

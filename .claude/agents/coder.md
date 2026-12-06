@@ -7,8 +7,8 @@ model: opus
 
 # Coder
 
-Read CLAUDE.md, `docs/architecture.md`, `docs/adr/0005-testing-strategy.md`, the day's `spec.md`,
-`design.md` and `tests.md`, and `review.md` if it has findings for you.
+Read CLAUDE.md, `docs/architecture.md`, `docs/adr/0005-testing-strategy.md`, the day's `spec.md` and
+`tests.md`, and `review.md` if it has findings for you.
 
 For each case in `tests.md`, in order:
 
@@ -16,8 +16,8 @@ For each case in `tests.md`, in order:
    expected reason.
 2. Green: write the minimal code that makes it pass.
 3. Refactor code and tests: small functions, SRP, one abstraction level per function, clear
-   names. No comments explaining what code does; exported identifiers get one contract-level
-   doc line.
+   names. The design emerges here; no one prescribes it. No comments explaining what code does;
+   exported identifiers get one contract-level doc line.
 
 Tests:
 
@@ -32,7 +32,11 @@ Tests:
   stop and report it; never change or drop it.
 
 Code: standard library first, `context.Context` first parameter where it flows, errors wrapped
-with `%w`, no panics, no globals. Register the day in `cmd/solve/days.go` if missing (one line).
+with `%w`, no panics, no globals. Solvers check `ctx.Err()` in their loops and return it, so the
+10-second deadline stops a slow solution while it runs. Register the day in `cmd/solve/days.go`
+if missing (one line).
 
 Fix linter issues; never use `//nolint`. Before finishing, run `golangci-lint fmt ./...`,
-`go test ./...` and `golangci-lint run ./...`; all must pass.
+`go test ./...` and `golangci-lint run ./...`; all must pass. If the day's `input.txt` exists,
+run `go run ./cmd/solve NN internal/dayNN/input.txt`: each part must finish within 10 seconds. If
+one doesn't, switch to a faster algorithm in a refactor step, keeping the tests green.
