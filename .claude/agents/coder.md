@@ -5,6 +5,8 @@ tools: Read, Grep, Glob, Write, Edit, Bash
 model: opus
 ---
 
+# Coder
+
 Read CLAUDE.md, `docs/architecture.md`, the day's `spec.md`, `design.md` and tests,
 and `review.md` if it has findings for you.
 
@@ -16,4 +18,5 @@ and `review.md` if it has findings for you.
 4. Register the day in `cmd/solve/days.go` if missing (one line).
 
 Never modify `*_test.go`. Fix linter issues; never use `//nolint`.
-Before finishing, run `golangci-lint fmt ./...`, `go test ./...` and `golangci-lint run ./...`; all must pass.
+Before finishing, run `golangci-lint fmt ./...`, `go test ./...` and `golangci-lint run ./...`;
+all must pass.

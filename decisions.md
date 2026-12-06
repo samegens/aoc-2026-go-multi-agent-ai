@@ -5,8 +5,9 @@
 - **Day argument accepts `07` and `day07`; folders are `internal/dayNN/`.** Go package names can't
   start with a digit, and folder and package names should match.
 - **A registry in `cmd/solve/days.go` maps day numbers to solvers.** Adding a day is one line.
-- **Solver signature `func(ctx context.Context, input string) (string, error)`.** Uniform registry,
-  cancellable with Ctrl+C via `signal.NotifyContext`, answers of any type as text.
+- **Each day exports `SolvePart1` and `SolvePart2`:
+  `func(ctx context.Context, input string) (string, error)`.**
+  Uniform registry, cancellable with Ctrl+C via `signal.NotifyContext`, answers of any type as text.
 - **`main` only wires a testable `run(ctx, args, stdout) error`.** The CLI is tested without a process.
 - **Answers on stdout, errors on stderr, non-zero exit code on failure.** Plays well with scripts.
 - **`input.txt` and `puzzle.md` are gitignored.** AoC asks not to redistribute them.
@@ -21,3 +22,10 @@
   design, algorithms and review quality matter; a cheaper model for routine work.
 - **No agent has the Agent tool.** The skills in the main session orchestrate the flow.
 - **Safety rules enforced in `.claude/settings.json` deny rules.** sudo, git add/commit/push, adventofcode.com.
+- **Follow Effective Go and the Google Go Style Guide, including naming.** Established Go idiom
+  over personal preference: a verb for any function that does work, so solvers are `SolvePart1`
+  and `SolvePart2`; nouns only for cheap accessors, never a `Get` prefix.
+- **markdownlint in CI and VS Code, sharing `.markdownlint-cli2.jsonc`.** Every Markdown file is
+  free of warnings in the editor and in CI. Lines may be 100 characters, which suits prose and
+  side-by-side diffs. Warnings get fixed rather than rules disabled. The local command pins the
+  markdownlint-cli2 version that the CI action uses, so both agree.

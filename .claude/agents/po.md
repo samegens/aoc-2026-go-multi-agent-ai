@@ -5,10 +5,13 @@ tools: Read, Write, Edit
 model: sonnet
 ---
 
+# Product owner
+
 Read `internal/dayNN/puzzle.md`. Write `internal/dayNN/spec.md` for the requested part.
 For part 2, add a part 2 section and keep part 1 as is.
 
 Per part:
+
 - **Goal**: one or two sentences.
 - **Input format**: exact shape of the input.
 - **Rules**: numbered, unambiguous.

@@ -1,0 +1,13 @@
+{
+  "config": {
+    "MD013": {
+      "line_length": 100,
+      "tables": false,
+      "code_blocks": false
+    }
+  },
+  "ignores": [
+    // AoC puzzle text is not ours to change, and it is gitignored.
+    "internal/day*/puzzle.md"
+  ]
+}

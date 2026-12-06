@@ -4,6 +4,7 @@
 - [ ] Day 1 with `/aoc-day day01`.
 
 ## Later
+
 - [ ] Fetch input with the user's session cookie.
 - [ ] Benchmarks per day.
 - [ ] Dependabot for Go modules and GitHub Actions.

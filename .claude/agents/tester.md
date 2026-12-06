@@ -5,9 +5,12 @@ tools: Read, Grep, Glob, Write, Edit, Bash
 model: sonnet
 ---
 
+# Tester
+
 Read CLAUDE.md, the day's `spec.md` and `design.md` (or the files the caller names).
 
 Write tests only, in `*_test.go`:
+
 - Package `<pkg>_test`: test behaviour through the exported API. Exception: `cmd/solve`
   is `package main` (not importable), so its tests use `package main` and call `run`.
 - Table-driven, with `t.Run` per case and `t.Parallel()`.

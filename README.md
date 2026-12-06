@@ -10,7 +10,7 @@ Go knowledge.
 has one job and limited tools. Agents hand off through files, not chat context.
 
 | Agent | Model | Role | Writes |
-|---|---|---|---|
+| --- | --- | --- | --- |
 | `po` | sonnet | Product owner: turns the puzzle into acceptance criteria | `spec.md` |
 | `architect` | opus | Tech lead: system design and per-day design; no code | `docs/`, `design.md` |
 | `tester` | sonnet | Writes failing tests (TDD red); never touches production code | `*_test.go` |
@@ -45,7 +45,7 @@ internal/dayNN/
 
 - Agents never stage, commit or push: a human reviews every change.
 - Agents never fetch from or submit to adventofcode.com.
-- CI runs lint, `go test -race ./...` and `go build ./...`.
+- CI runs golangci-lint, markdownlint, `go test -race ./...` and `go build ./...`.
 
 ## Usage
 

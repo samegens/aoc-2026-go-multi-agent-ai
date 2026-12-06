@@ -23,6 +23,7 @@ Go 1.27, standard library first, golangci-lint v2 (`.golangci.yml`).
 go test ./...                                     # TDD loop (CI adds -race)
 golangci-lint run ./...                           # lint and format check
 golangci-lint fmt ./...                           # format
+npx markdownlint-cli2@0.24.2 "**/*.md"            # Markdown lint, as in CI
 go build -o bin/solve ./cmd/solve                 # build the tool
 go run ./cmd/solve 07 internal/day07/input.txt    # solve without building
 ```
@@ -31,16 +32,24 @@ go run ./cmd/solve 07 internal/day07/input.txt    # solve without building
 
 - `cmd/solve/`: the CLI. `main.go` calls a testable `run`; `days.go` maps day numbers to solvers.
 - `internal/dayNN/`: the day's solver plus handoff files:
-  `puzzle.md` (user) → `spec.md` (po) → `design.md` (architect) → `review.md` (reviewer); `input.txt` (user).
+  `puzzle.md` (user) → `spec.md` (po) → `design.md` (architect) → `review.md` (reviewer);
+  `input.txt` (user).
 - `docs/architecture.md`, `docs/adr/`: system design.
-- `.github/workflows/ci.yml`: lint, `go test -race ./...` and `go build ./...` on push to main and on PRs.
+- `.github/workflows/ci.yml`: Go and Markdown lint, `go test -race ./...` and `go build ./...`
+  on push to main and on PRs.
 
 ## Code conventions
 
-- Each day exports only `Part1` and `Part2`: `func(ctx context.Context, input string) (string, error)`.
+- Each day exports only `SolvePart1` and `SolvePart2`:
+  `func(ctx context.Context, input string) (string, error)`.
 - TDD; table-driven tests in `package dayNN_test` with `// Arrange`, `// Act`, `// Assert`.
 - Minimal exported surface. Exported identifiers get a one-line doc comment about their contract;
   no other comments unless they explain a non-obvious *why*.
+- Follow Effective Go and the Google Go Style Guide. Names: MixedCaps; upper case only to export.
+  A function that does work starts with a verb, even when it returns a value (`parseDay`,
+  `SolvePart1`); only cheap accessors are nouns, with no `Get` (`days`, `Owner`).
+- All Markdown passes markdownlint (`.markdownlint-cli2.jsonc`): lines up to 100 characters,
+  blank lines around headings and lists, a `#` heading first. Fix warnings; never disable rules.
 
 ## Workflow
 

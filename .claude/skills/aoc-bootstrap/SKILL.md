@@ -4,6 +4,8 @@ description: One-time system design, then build the solve CLI with TDD.
 disable-model-invocation: true
 ---
 
+# AoC bootstrap
+
 Run each step with the named subagent. Pass file paths, not context.
 
 1. **architect**: write `docs/architecture.md` and ADRs in `docs/adr/`.
@@ -15,5 +17,6 @@ Run each step with the named subagent. Pass file paths, not context.
    exit code 1; `run`; an empty registry in `days.go`).
 5. **reviewer** → save its output to `cmd/solve/review.md`. If not `APPROVED`,
    send the findings to **coder** and run **reviewer** again. Max 2 loops; then stop and report.
-6. Run the CI checks: `golangci-lint run ./...`, `go test -race ./...`, `go build ./...`.
+6. Run the CI checks: `golangci-lint run ./...`, `npx markdownlint-cli2@0.24.2 "**/*.md"`,
+   `go test -race ./...`, `go build ./...`.
    Update CLAUDE.md status and todo.md. Report what was created. Never stage or commit.
