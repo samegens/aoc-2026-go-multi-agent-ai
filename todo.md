@@ -2,7 +2,10 @@
 
 - [x] Run `/aoc-bootstrap` (system design, `solve` CLI with injected `readFile`).
 - [x] Re-enable golangci-lint and `go test -race` in `.github/workflows/ci.yml`.
-- [ ] Day 1 with `/aoc-day day01`.
+- [x] Day 1 part 1 with `/aoc-day day01 part1`.
+- [ ] Day 1 part 2 with `/aoc-day day01 part2` (add part 2 text to `puzzle.md` first).
+- [ ] Fix `docs/architecture.md:44,46`: name `aocerr.ErrInvalidInput` and
+  `aocerr.ErrNotImplemented`.
 
 ## Later
 
