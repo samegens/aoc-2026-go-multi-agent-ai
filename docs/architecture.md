@@ -16,13 +16,16 @@ internal/dayNN/
   dayNN.go       SolvePart1, SolvePart2 and unexported helpers
   dayNN_test.go  table-driven tests on the puzzle examples
   *.md           handoff files: spec, design, test plan, review
+internal/aocerr/
+  aocerr.go      errors shared by all days
 docs/
   architecture.md
   adr/           one record per key decision
 ```
 
-Days depend on nothing but the standard library. `cmd/solve` depends on the days. Days never
-depend on each other; shared parsing moves to `internal/parse` once two days need it.
+Days depend on nothing but the standard library and `internal/aocerr`. `cmd/solve` depends on
+the days. Days never depend on each other; shared parsing moves to `internal/parse` once two days
+need it.
 
 ## The solver contract
 
@@ -95,12 +98,14 @@ the `defer`.
 
 ## Error handling and exit codes
 
-See [ADR 0004](adr/0004-errors-and-exit-codes.md).
+See [ADR 0004](adr/0004-errors-and-exit-codes.md) and
+[ADR 0006](adr/0006-shared-day-errors.md).
 
-- Errors are unexported package-level sentinels wrapped with `fmt.Errorf("...: %w", err)` to
-  add context such as the day or path. Tests match them with `errors.Is`.
-- `cmd/solve` owns `errUsage` and `errUnknownDay`. Each day declares its own `errInvalidInput`
-  and `errNotImplemented`; the CLI prints them without inspecting them.
+- Errors are package-level sentinels wrapped with `fmt.Errorf("...: %w", err)` to add context
+  such as the day or path. Tests match them with `errors.Is`.
+- `cmd/solve` owns the unexported `errUsage` and `errUnknownDay`. Days return the shared
+  `aocerr.ErrInvalidInput` and `aocerr.ErrNotImplemented` from `internal/aocerr`, and add a new
+  error there when they need one. The CLI prints them without inspecting them.
 - Answers go to stdout; errors go to stderr as `solve: <error>`. `errUsage` also prints
   `usage: solve <day> <input-file>`.
 - Exit code `0` on success, `1` on any error, including cancellation.

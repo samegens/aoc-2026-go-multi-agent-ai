@@ -25,6 +25,9 @@ Tests:
   (not importable), so its tests use `package main` and call `app.run`.
 - Table-driven, with `t.Run` per case and `t.Parallel()`; each case body has `// Arrange`,
   `// Act`, `// Assert` comments. Standard library only; errors matched with `errors.Is`.
+- Days return and test the shared errors in `internal/aocerr`, never a day-local sentinel.
+  Before the first case, add each error from `## New errors` in `tests.md` to `internal/aocerr`,
+  with its meaning as the doc comment. Never add an error that `tests.md` doesn't name.
 - Each case keeps the name, input and expected result from `tests.md`. If a case looks wrong,
   stop and report it; never change or drop it.
 

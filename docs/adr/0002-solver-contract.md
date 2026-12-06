@@ -14,9 +14,10 @@ func SolvePart1(ctx context.Context, input string) (string, error)
 func SolvePart2(ctx context.Context, input string) (string, error)
 ```
 
-`input` is the file content, unchanged. Malformed input returns a wrapped `errInvalidInput`.
-Long-running loops return `ctx.Err()` once the context is done. Until part 2 is solved,
-`SolvePart2` returns `errNotImplemented`.
+`input` is the file content, unchanged. Malformed input returns a wrapped
+`aocerr.ErrInvalidInput` ([ADR 0006](0006-shared-day-errors.md)). Long-running loops return
+`ctx.Err()` once the context is done. Until part 2 is solved, `SolvePart2` returns
+`aocerr.ErrNotImplemented`.
 
 ## Consequences
 

@@ -13,6 +13,12 @@
   `readFile func(name string) ([]byte, error)`; `main` passes `os.ReadFile`, tests a fake, and
   one test covers `os.ReadFile` with a real file. Fast, isolated tests that state intent. A
   function beats `fs.FS`, which rejects absolute paths.
+- **Days share their errors in `internal/aocerr` (`ErrInvalidInput`, `ErrNotImplemented`); a day
+  adds one there when needed.** Black-box tests in `package dayNN_test` can match the exact error
+  with `errors.Is` while days still export only `SolvePart1` and `SolvePart2`.
+- **The tester names new errors in `tests.md` under `## New errors`; the coder adds them to
+  `internal/aocerr`.** The tester decides what each case expects, including the error, so the
+  tests stay independent of the coder.
 - **Answers on stdout, errors on stderr, non-zero exit code on failure.** Plays well with scripts.
 - **`input.txt` and `puzzle.md` are gitignored.** AoC asks not to redistribute them.
 - **golangci-lint with `default: all` and a few documented disables.** Strict by default.

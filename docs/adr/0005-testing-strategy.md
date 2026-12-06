@@ -18,7 +18,8 @@ internals, and the expected results must not come from the agent that writes the
   `os.ReadFile`.
 - All tests are table-driven with `t.Run`, call `t.Parallel()` and mark
   `// Arrange`, `// Act`, `// Assert`.
-- Errors are matched with `errors.Is`; answers are compared as strings.
+- Errors are matched with `errors.Is`; day tests match the shared `aocerr` errors
+  ([ADR 0006](0006-shared-day-errors.md)). Answers are compared as strings.
 - CI runs `go test -race ./...`.
 
 ## Consequences

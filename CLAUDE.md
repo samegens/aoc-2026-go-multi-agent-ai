@@ -36,6 +36,7 @@ go run ./cmd/solve 07 internal/day07/input.txt    # solve without building
   `puzzle.md` (user) → `spec.md` (po) → `design.md` (architect) → `tests.md` (tester) →
   `review.md` (reviewer);
   `input.txt` (user).
+- `internal/aocerr/`: errors shared by all days, so black-box tests can match them.
 - `docs/architecture.md`, `docs/adr/`: system design.
 - `.github/workflows/ci.yml`: Go lint, Markdown lint, `go test -race ./...` and `go build ./...`
   on push to main and on PRs.
@@ -44,6 +45,7 @@ go run ./cmd/solve 07 internal/day07/input.txt    # solve without building
 
 - Each day exports only `SolvePart1` and `SolvePart2`:
   `func(ctx context.Context, input string) (string, error)`.
+  Errors come from `internal/aocerr`; the tester names new ones in `tests.md`, the coder adds them.
 - TDD: the tester plans the cases in `tests.md`, the coder writes tests and code one case at a
   time. Table-driven tests in `package dayNN_test` with `// Arrange`, `// Act`, `// Assert`.
 - Unit tests never touch the file system: inject I/O as a dependency and cover the real

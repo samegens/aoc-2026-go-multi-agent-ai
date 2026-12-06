@@ -18,7 +18,10 @@ then a table: `case | input | expected | covers`.
 
 - **input**: the exact arguments or input text; multi-line input in a fenced block below the table,
   referenced by name.
-- **expected**: the exact answer string, output, or the sentinel error matched with `errors.Is`.
+- **expected**: the exact answer string, output, or the sentinel error matched with `errors.Is`
+  (for days, an `aocerr` error, such as `aocerr.ErrInvalidInput`). Reuse an error from
+  `internal/aocerr` when one fits. Otherwise name a new one and list it under `## New errors`
+  in `tests.md`, one line each: `` `aocerr.ErrName`: what it means ``.
   Copy answers from `spec.md`; never invent them.
 - **covers**: the acceptance criterion, rule or edge case from `spec.md` (or the design item).
 - One case per acceptance criterion, plus edge cases and error cases.

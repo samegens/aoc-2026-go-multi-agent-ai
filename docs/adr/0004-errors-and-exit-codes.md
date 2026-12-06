@@ -8,9 +8,10 @@ parse, errors they can read and a status they can check. The linter rejects dyna
 
 ## Decision
 
-- Errors are unexported package-level sentinels, such as `errUsage`, `errUnknownDay`,
-  `errInvalidInput` and `errNotImplemented`, wrapped with `fmt.Errorf("...: %w", err)` to add
-  the day, path or offending line.
+- Errors are package-level sentinels wrapped with `fmt.Errorf("...: %w", err)` to add the day,
+  path or offending line. `cmd/solve` keeps its own unexported `errUsage` and `errUnknownDay`;
+  days use the shared `aocerr.ErrInvalidInput` and `aocerr.ErrNotImplemented`
+  ([ADR 0006](0006-shared-day-errors.md)).
 - Answers go to stdout. Errors go to stderr as `solve: <error>`; a usage error also prints
   `usage: solve <day> <input-file>`.
 - Exit code `0` on success and `1` on any error, including Ctrl+C.
