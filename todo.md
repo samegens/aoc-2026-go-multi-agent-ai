@@ -8,6 +8,8 @@
 - [x] `cmd/solve`: give each part a 10-second deadline (`context.WithTimeout` in `solvePart`),
   through tester → coder → reviewer.
 - [ ] Day 1: check `ctx.Err()` in the solver loops.
+- [x] Day 2 part 1 with `/aoc-day day02 part1`.
+- [ ] Day 2 part 2 with `/aoc-day day02 part2` (add part 2 text to `puzzle.md` first).
 
 ## Later
 
