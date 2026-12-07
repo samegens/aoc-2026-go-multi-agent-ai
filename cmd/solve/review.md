@@ -1,39 +1,34 @@
-# Review: cmd/solve
+# Review: cmd/solve, 10-second per-part deadline
 
-## Checks run
+## Scope
 
-- `go vet ./...`: no issues.
-- `go test -race -count=1 ./...`: passed (`ok aoc2026/cmd/solve`).
+- Code: `cmd/solve/run.go`.
+- Tests: `cmd/solve/deadline_test.go`.
+- Test plan: `cmd/solve/tests.md`.
+- Checked against `docs/architecture.md`, `decisions.md` and `CLAUDE.md`.
+
+## Tool results
+
+- `go vet ./...`: clean.
+- `go test -race -count=1 ./...`: ok (`cmd/solve` and `internal/day01`).
 - `golangci-lint run ./...`: 0 issues.
 - `npx markdownlint-cli2@0.24.2 "**/*.md"`: 0 issues.
-- `go build ./...`: succeeded.
 
-## Conformance
+## Checks
 
-- The code matches `docs/architecture.md` and ADRs 0001 to 0005:
-  - `app{days, readFile}.run(ctx, args, stdout)` is in place.
-  - `run` follows the documented steps: argument count, `parseDay`, lookup, `readInput`, then
-    `solveParts`.
-  - `parseDay` accepts `07`, `7` and `day07` and rejects signs with `errUsage`.
-  - Part 1 prints before part 2 runs.
-  - Errors are sentinels wrapped with `%w`.
-  - `main` and `runMain` are split, with `signal.NotifyContext` and a deferred `stop`.
-  - Errors go to stderr as `solve: <error>`, and a usage error also prints the usage line. Any
-    error exits with 1.
-  - The registry in `days.go` is empty.
-- The tests cover everything step 3 of the skill lists:
-  - both parts printed
-  - `07`, `7` and `day07`; `-7` and `+7` rejected
-  - unknown day
-  - missing file, with the path in the error message
-  - no, too few and too many arguments
-  - solver errors in part 1 and in part 2
-  - the input and path passed through to the solvers
-  - `ctx` passed to both solvers
-- The tests use a fake registry and a fake `readFile`, plus one separate real-file test through
-  `os.ReadFile` in `t.TempDir()`. They are table-driven, call `t.Parallel()`, have AAA comments
-  and match errors with `errors.Is`. gofumpt sets the blank lines around `// Assert`.
-- It follows the CLAUDE.md conventions: functions are small, function names start with verbs,
-  no comments explain *what* the code does, and only the standard library is used.
+- **Design:** `solvePart` wraps each part in `context.WithTimeout(ctx, a.timeout())` and defers
+  `cancel`, so each part gets its own deadline. A shorter parent deadline still wins and Ctrl+C
+  cancellation is kept. Errors are wrapped with `%w` and the part number. This matches
+  `docs/architecture.md` step 5 and the 10-second decision in `decisions.md`.
+- **The `partTimeout` field:** its zero value means the default, so `main.go` and the other tests
+  leave it unset. It is documented in `docs/architecture.md`.
+- **Code quality:** small functions at one level of abstraction; `timeout()` is a cheap
+  accessor, so a noun fits; no what-comments.
+- **Tests:** table-driven with AAA comments. None sleeps or waits 10 seconds: blocking stubs wait
+  on `<-ctx.Done()` with a 20 ms timeout. Every case in `tests.md` is present with the same
+  inputs and expectations: 4 in `TestAppRunGivesEachPartDeadline`, 4 in
+  `TestAppRunStopsSlowSolver` and 2 in `TestAppRunKeepsCallerCancellation`.
+- **Formatting:** no blank line before `// Assert` when it starts with `if err != nil`; gofumpt
+  removes it, as in `run_test.go`.
 
 APPROVED

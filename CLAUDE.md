@@ -12,6 +12,8 @@ solve 07 internal/day07/input.txt   # prints part 1 and part 2
 - Never stage, commit or push.
 - Never fetch from or submit to adventofcode.com.
 - Never commit `input.txt` or `puzzle.md` (gitignored).
+- Write every file for a reader who never saw an earlier version: no change history in code,
+  comments or docs ("was X", "now", "no longer", "did not exist when"). History belongs in Git.
 
 ## Stack
 
@@ -71,7 +73,8 @@ go run ./cmd/solve 07 internal/day07/input.txt    # solve without building
 
 ## Status
 
-- Bootstrap done: architecture, ADRs and the `solve` CLI with injected `readFile`, approved in
-  `cmd/solve/review.md`; CI runs all checks.
+- Bootstrap done: architecture, ADRs and the `solve` CLI with injected `readFile`; CI runs all
+  checks.
+- `solve` gives each part a 10-second deadline, approved in `cmd/solve/review.md`.
 - Day 1 parts 1 and 2 done and approved. Next: `/aoc-day day02`.
 - Decisions: [decisions.md](decisions.md). To-dos: [todo.md](todo.md).

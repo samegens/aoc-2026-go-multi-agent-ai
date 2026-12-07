@@ -5,7 +5,7 @@
 - [x] Day 1 part 1 with `/aoc-day day01 part1`.
 - [x] Day 1 part 2 with `/aoc-day day01 part2`.
 - [x] Fix `docs/architecture.md`: name `aocerr.ErrInvalidInput` and `aocerr.ErrNotImplemented`.
-- [ ] `cmd/solve`: give each part a 10-second deadline (`context.WithTimeout` in `solvePart`),
+- [x] `cmd/solve`: give each part a 10-second deadline (`context.WithTimeout` in `solvePart`),
   through tester → coder → reviewer.
 - [ ] Day 1: check `ctx.Err()` in the solver loops.
 

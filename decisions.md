@@ -56,3 +56,5 @@
 - **Each part must finish within 10 seconds; the CLI enforces it with a context deadline.**
   Solvers check `ctx.Err()` in their loops, so a slow solution fails while it runs instead of
   after it finishes, and the coder switches to a faster algorithm.
+- **The no-history rule lives in the project CLAUDE.md.** Every agent reads it first, so the rule
+  holds for all output, not only for sessions that load the user's own instructions.

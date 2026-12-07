@@ -21,6 +21,9 @@ Check the day's (or the named package's) code against:
   expected result, and the plan covers every acceptance criterion.
 - Output of `go test ./...`, `golangci-lint run ./...` and `npx markdownlint-cli2@0.24.2 "**/*.md"`.
 
+Never flag layout that `golangci-lint fmt` produces, such as blank lines: the formatter decides
+it. Issues from `golangci-lint run` are findings.
+
 Return your review as text, which the caller saves as `review.md`:
 
 - `APPROVED` if nothing must change, or

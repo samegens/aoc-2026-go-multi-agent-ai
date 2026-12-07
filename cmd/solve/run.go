@@ -7,6 +7,7 @@ import (
 	"io"
 	"strconv"
 	"strings"
+	"time"
 )
 
 var (
@@ -14,9 +15,12 @@ var (
 	errUnknownDay = errors.New("unknown day")
 )
 
+const defaultPartTimeout = 10 * time.Second
+
 type app struct {
-	days     map[int]day
-	readFile func(name string) ([]byte, error)
+	days        map[int]day
+	readFile    func(name string) ([]byte, error)
+	partTimeout time.Duration
 }
 
 func (a app) run(ctx context.Context, args []string, stdout io.Writer) error {
@@ -32,7 +36,7 @@ func (a app) run(ctx context.Context, args []string, stdout io.Writer) error {
 	if err != nil {
 		return err
 	}
-	return solveParts(ctx, d, input, stdout)
+	return a.solveParts(ctx, d, input, stdout)
 }
 
 func (a app) findDay(arg string) (day, error) {
@@ -64,10 +68,10 @@ func (a app) readInput(path string) (string, error) {
 	return string(content), nil
 }
 
-func solveParts(ctx context.Context, d day, input string, stdout io.Writer) error {
+func (a app) solveParts(ctx context.Context, d day, input string, stdout io.Writer) error {
 	for i, solve := range []solverFunc{d.part1, d.part2} {
 		part := i + 1
-		answer, err := solvePart(ctx, part, solve, input)
+		answer, err := a.solvePart(ctx, part, solve, input)
 		if err != nil {
 			return err
 		}
@@ -79,10 +83,21 @@ func solveParts(ctx context.Context, d day, input string, stdout io.Writer) erro
 	return nil
 }
 
-func solvePart(ctx context.Context, part int, solve solverFunc, input string) (string, error) {
+func (a app) solvePart(
+	ctx context.Context, part int, solve solverFunc, input string,
+) (string, error) {
+	ctx, cancel := context.WithTimeout(ctx, a.timeout())
+	defer cancel()
 	answer, err := solve(ctx, input)
 	if err != nil {
 		return "", fmt.Errorf("part %d: %w", part, err)
 	}
 	return answer, nil
+}
+
+func (a app) timeout() time.Duration {
+	if a.partTimeout == 0 {
+		return defaultPartTimeout
+	}
+	return a.partTimeout
 }

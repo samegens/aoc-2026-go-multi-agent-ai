@@ -74,8 +74,9 @@ func days() map[int]day // one line per day: 7: {day07.SolvePart1, day07.SolvePa
 
 ```go
 type app struct {
-    days     map[int]day
-    readFile func(name string) ([]byte, error)
+    days        map[int]day
+    readFile    func(name string) ([]byte, error)
+    partTimeout time.Duration // zero means the 10-second default
 }
 
 func (a app) run(ctx context.Context, args []string, stdout io.Writer) error
@@ -91,6 +92,8 @@ func (a app) run(ctx context.Context, args []string, stdout io.Writer) error
 5. Run part 1 and print `Part 1: <answer>`, then run part 2 and print `Part 2: <answer>`.
    Part 1 prints before part 2 runs, so a part 1 answer is visible while part 2 is unsolved.
    A solver error is wrapped with the part (`part 2: ...`) and returned; nothing runs after it.
+   Each part runs with its own deadline, `context.WithTimeout(ctx, timeout)`, so a slow part
+   fails with `context.DeadlineExceeded`. Tests set a short `partTimeout`; `main` leaves it zero.
 
 `main.go` only wires: `main` calls `os.Exit(runMain())`. `runMain` creates the context with
 `signal.NotifyContext(ctx, os.Interrupt)`, defers `stop`, calls
@@ -124,6 +127,7 @@ See [ADR 0005](adr/0005-testing-strategy.md).
 - CLI: tests in `package main` through `app.run` with a fake registry of stub solvers, a fake
   `readFile`, a `bytes.Buffer` for stdout and `t.Context()`. Cases: both parts printed, `07`
   and `day07`, unknown day, missing file (the fake returns an error wrapping `fs.ErrNotExist`),
-  wrong argument count, solver error. One separate test reads a real file from `t.TempDir()`
-  through `os.ReadFile`. `main` and `runMain` stay untested wiring.
+  wrong argument count, solver error, and the per-part deadline with a short `partTimeout`. One
+  separate test reads a real file from `t.TempDir()` through `os.ReadFile`. `main` and `runMain`
+  stay untested wiring.
 - CI runs `go test -race ./...`, golangci-lint, markdownlint and `go build ./...`.
