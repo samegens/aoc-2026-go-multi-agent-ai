@@ -38,6 +38,10 @@
   covers only that function, while a type states the meaning once, shows it wherever the value is
   used, and is checked by the compiler. Comments may explain what a value means, never what code
   does.
+- **The spec defines the puzzle's terms; code is named after them.** The po writes a Terms
+  section in the puzzle's words, the coder names types after it and the reviewer checks that each
+  value means what its name says. A spec that blurs a thing with its property leads to code whose
+  names mislead, even when the answer is right.
 - **Readability over speed tweaks unless the 10-second limit needs them.** AoC inputs are small;
   preset capacities and number encodings make code harder to read and buy nothing.
 - **The reviewer reads each function as someone new to the code.** Passing tests and lint say the

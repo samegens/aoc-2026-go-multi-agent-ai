@@ -16,6 +16,8 @@ Check the day's (or the named package's) code against:
 - Go practices: idiomatic, standard library first, context, `%w` wrapping.
 - Speed: solvers check `ctx.Err()` in their loops; time and memory complexity fit the input,
   so each part finishes within 10 seconds.
+- Terms: each named type and function means what its term in `spec.md` means; a value that is
+  a different thing than its name says (a colour named as a place) is a finding.
 - SOLID (especially SRP), small functions, one abstraction level, no what-comments.
 - Readability: read each function as someone new to the code. A finding: any line whose meaning
   needs working out, and any bare primitive or slice whose meaning depends on code elsewhere.

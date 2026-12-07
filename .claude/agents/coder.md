@@ -16,8 +16,9 @@ For each case in `tests.md`, in order:
    expected reason.
 2. Green: write the minimal code that makes it pass.
 3. Refactor code and tests: small functions, SRP, one abstraction level per function, clear
-   names. The design emerges here; no one prescribes it. No comments explaining what code does;
-   exported identifiers get one contract-level doc line.
+   names. Name types and functions after the Terms in `spec.md`, and make every value mean what
+   its type's term means. The design emerges here; no one prescribes it. No comments explaining
+   what code does; exported identifiers get one contract-level doc line.
 
 Tests:
 
