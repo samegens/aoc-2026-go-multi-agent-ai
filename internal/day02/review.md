@@ -1,25 +1,21 @@
-# Day 2 part 1 review
+# Day 2 part 2 review
 
 ## Checks
 
-- `go test ./...`: all packages pass.
-- `go vet ./...`: no issues.
-- `golangci-lint run ./...`: 0 issues.
+- `go test ./...`, `go vet ./...` and `golangci-lint run ./...`: all pass, 0 issues.
 - `npx markdownlint-cli2@0.24.2 "**/*.md"`: 0 issues in 27 files.
-- `go run ./cmd/solve 02 internal/day02/input.txt`: `Part 1: 3564`. Part 2 returns
-  `not implemented`, as expected.
+- `TestSolvePart2` has all 7 cases and `TestSolvePart2InvalidInput` all 4 from `tests.md`, with
+  the same inputs and expected results. Both are table-driven and use AAA comments. The plan
+  covers all 4 part 2 acceptance criteria and both edge cases.
 
 ## Notes
 
-The "second line" test case (`internal/day02/day02_test.go:59`) uses `"r\ng"`, a real newline as
-`tests.md` asks, so the single-line rule is tested. `travel` (`internal/day02/day02.go:68`) names
-the robot's color `current`.
-
-The names in the code match the spec's terms: pattern, color, program, instruction, distance and
-total distance. `travel` checks `ctx.Err()` on each instruction. Errors are wrapped with `%w`
-and come from `internal/aocerr`. The solver runs in linear time, and the case with 1,000,000
-instructions passes. Only `SolvePart1` and `SolvePart2` are exported. `cmd/solve/days.go`
-registers day 2. The tests are table-driven and use AAA comments. Every case in `tests.md` is
-present with the same input and expected result. The plan covers all four acceptance criteria.
+`rearrange` follows part 2 rules 1–3: `furthestFrom` (`internal/day02/day02.go:143`) tries
+every distance from 6 down to 1 the same way, so distance 6 (the current color) comes first. It
+reports `false` only when no instructions are left. `instructionsLeft.use`
+(`internal/day02/day02.go:155`) owns the count of each color. The names match the spec's terms:
+instructions left, rearranged program, distance. `rearrange` and `travel` check `ctx.Err()` in
+their loops and wrap it with `%w`. Time is O(6n) and memory O(n), fast enough for the
+1,000,000-instruction cases.
 
 APPROVED

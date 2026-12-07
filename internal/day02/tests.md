@@ -29,6 +29,34 @@ Calls `day02.SolvePart1(ctx, input)`. Expected: `aocerr.ErrInvalidInput`, matche
 | space inside | `r g` | `aocerr.ErrInvalidInput` | input format: single line of letters |
 | second line | `r` plus `\n` plus `g` | `aocerr.ErrInvalidInput` | input format: single line |
 
+## Part 2
+
+### TestSolvePart2
+
+Calls `day02.SolvePart2(ctx, input)`.
+
+| case | input | expected | covers |
+| --- | --- | --- | --- |
+| single instruction | `o` | `1` | rule 2: only one left, distance 1 |
+| current color first | `rybryb` | `32` | acceptance example 1, rule 3: `rrbbyy` |
+| repeated color | `vrvbvg` | `33` | acceptance example 2: `rvvvbg` |
+| mixed counts | `groovyyoyo` | `55` | acceptance example 3 |
+| full cycles | `roygbvroygbvroygbv` | `103` | acceptance example 4 |
+| trailing newline | `rybryb` plus `\n` | `32` | input format: trailing newline allowed |
+| long program | `r` repeated 1000000 times | `6000000` | edge case: much longer program (6 each) |
+
+### TestSolvePart2InvalidInput
+
+Calls `day02.SolvePart2(ctx, input)`. Expected: `aocerr.ErrInvalidInput`, matched with
+`errors.Is`.
+
+| case | input | expected | covers |
+| --- | --- | --- | --- |
+| unknown letter | `rxg` | `aocerr.ErrInvalidInput` | input format: only `roygbv` |
+| upper case letter | `R` | `aocerr.ErrInvalidInput` | input format: lower case only |
+| space inside | `r g` | `aocerr.ErrInvalidInput` | input format: single line of letters |
+| second line | `r` plus `\n` plus `g` | `aocerr.ErrInvalidInput` | input format: single line |
+
 ## New errors
 
 None.

@@ -83,3 +83,5 @@
 - **When an agent falls short, fix its goal before adding rules.** An agent that knows what its
   output is for and who uses it fills gaps the right way on days nobody foresaw. Lower-level rules
   only cover the cases they name, so they come second, and only when a clear goal is not enough.
+- **Day 1 keeps its solver loops without `ctx.Err()` checks.** Its puzzle is simple enough to
+  finish far within the 10-second deadline, so the checks would add code without value.

@@ -71,3 +71,74 @@ Expected answer: `35`
 
 - An instruction for the current color travels a full 6.
 - The program is much longer than the examples.
+
+## Part 2
+
+### Part 2 goal
+
+Rearrange the instructions in the program with the Elves' trick, then compute the total distance
+the robot travels following the rearranged program, starting at a red waypoint.
+
+### Part 2 terms
+
+Part 1 terms apply, plus:
+
+- **Rearranged program**: a program with exactly the same instructions as the original program
+  (the same count of each color), in a different order.
+- **Instructions left**: the instructions of the original program not yet used in the rearranged
+  program.
+- **Elves' trick**: "whenever the robot is about to move, it should always get the instruction
+  that would cause it to move the furthest".
+
+### Part 2 input format
+
+Same as part 1.
+
+### Part 2 rules
+
+1. The robot starts at a red waypoint; all instructions of the program are instructions left.
+2. While instructions are left, the next instruction of the rearranged program is the color among
+   the instructions left with the largest distance from the robot's current position. The robot
+   goes there and that instruction is no longer left.
+3. From one position each color has a different distance (1 to 6), so the choice is never tied.
+   An instruction for the color the robot is on (distance 6) is chosen first whenever one is left.
+4. The answer is the total distance of the rearranged program.
+
+### Part 2 acceptance criteria
+
+Input:
+
+```text
+rybryb
+```
+
+Expected answer: `32` (rearranged into `rrbbyy`)
+
+Input:
+
+```text
+vrvbvg
+```
+
+Expected answer: `33` (rearranged into `rvvvbg`)
+
+Input:
+
+```text
+groovyyoyo
+```
+
+Expected answer: `55`
+
+Input:
+
+```text
+roygbvroygbvroygbv
+```
+
+Expected answer: `103`
+
+### Part 2 edge cases
+
+- Only the order changes: the count of each color stays the same.
+- The program is much longer than the examples.
