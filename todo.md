@@ -9,6 +9,8 @@
   through tester → coder → reviewer.
 - [x] Day 2 part 1 with `/aoc-day day02 part1`.
 - [x] Day 2 part 2 with `/aoc-day day02 part2`.
+- [x] Day 3 part 1 with `/aoc-day day03 part1`.
+- [ ] Day 3 part 2 with `/aoc-day day03 part2`.
 
 ## Later
 

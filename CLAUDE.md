@@ -84,5 +84,5 @@ go run ./cmd/solve 07 internal/day07/input.txt    # solve without building
 - Bootstrap done: architecture, ADRs and the `solve` CLI with injected `readFile`; CI runs all
   checks.
 - `solve` gives each part a 10-second deadline, approved in `cmd/solve/review.md`.
-- Days 1 and 2, parts 1 and 2, done and approved.
+- Days 1 and 2, parts 1 and 2, done and approved. Day 3 part 1 done and approved.
 - Decisions: [decisions.md](decisions.md). To-dos: [todo.md](todo.md).
