@@ -31,8 +31,18 @@
 - **GitHub Actions CI: one job with lint, `go test -race` and build, on push to main and on PRs.**
   Go version comes from `go.mod` and golangci-lint matches the local version, so CI and local agree.
   Actions are pinned to major versions for readability; the token is read-only.
-- **Doc comments only on a minimal exported surface, describing the contract.** Satisfies the linter
+- **Doc comments on a minimal exported surface, describing the contract.** Satisfies the linter
   without comments that explain what code does.
+- **Puzzle concepts get named types; their doc comment says what a value means.** A name can't
+  carry an encoding such as "a colour's place on the track, red = 0". A comment on one function
+  covers only that function, while a type states the meaning once, shows it wherever the value is
+  used, and is checked by the compiler. Comments may explain what a value means, never what code
+  does.
+- **Readability over speed tweaks unless the 10-second limit needs them.** AoC inputs are small;
+  preset capacities and number encodings make code harder to read and buy nothing.
+- **The reviewer reads each function as someone new to the code.** Passing tests and lint say the
+  code works, not that it reads well; a vague "clear names" check approved code that took working
+  out.
 - **Agents hand off through files in the day folder.** Subagents don't share context.
 - **Models: opus for architect, coder, reviewer; sonnet for po, tester.** Strongest reasoning where
   design, algorithms and review quality matter; a cheaper model for routine work.

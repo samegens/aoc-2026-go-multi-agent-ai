@@ -16,7 +16,10 @@ Check the day's (or the named package's) code against:
 - Go practices: idiomatic, standard library first, context, `%w` wrapping.
 - Speed: solvers check `ctx.Err()` in their loops; time and memory complexity fit the input,
   so each part finishes within 10 seconds.
-- SOLID (especially SRP), small functions, one abstraction level, clear names, no what-comments.
+- SOLID (especially SRP), small functions, one abstraction level, no what-comments.
+- Readability: read each function as someone new to the code. A finding: any line whose meaning
+  needs working out, and any bare primitive or slice whose meaning depends on code elsewhere.
+  Passing tests and lint don't make code readable.
 - Tests: AAA comments, table-driven; every case in `tests.md` is present with the same input and
   expected result, and the plan covers every acceptance criterion.
 - Output of `go test ./...`, `golangci-lint run ./...` and `npx markdownlint-cli2@0.24.2 "**/*.md"`.

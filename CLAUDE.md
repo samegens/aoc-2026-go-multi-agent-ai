@@ -55,8 +55,13 @@ go run ./cmd/solve 07 internal/day07/input.txt    # solve without building
   time. Table-driven tests in `package dayNN_test` with `// Arrange`, `// Act`, `// Assert`.
 - Unit tests never touch the file system: inject I/O as a dependency and cover the real
   implementation with a single test.
-- Minimal exported surface. Exported identifiers get a one-line doc comment about their contract;
-  no other comments unless they explain a non-obvious *why*.
+- Minimal exported surface. Exported identifiers get a one-line doc comment about their contract.
+- Model puzzle concepts as named types when a bare `int`, `string` or slice can't say what a value
+  means (an encoding, a unit, an index). The type's doc comment says what a value means;
+  operations on it become methods.
+- Comments may explain what a value means or a non-obvious *why*, never what code does.
+- Readability over speed: no tweaks (preset capacity, values encoded as numbers, modulo tricks)
+  unless the 10-second limit needs them.
 - Follow Effective Go and the Google Go Style Guide. Names: MixedCaps; upper case only to export.
   A function that does work starts with a verb, even when it returns a value (`parseDay`,
   `SolvePart1`); only cheap accessors are nouns, with no `Get` (`days`, `Owner`).
