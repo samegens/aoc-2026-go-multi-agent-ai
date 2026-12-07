@@ -76,11 +76,14 @@ go run ./cmd/solve 07 internal/day07/input.txt    # solve without building
 - Feedback goes into the instructions, not the output. When the user disagrees or wants a change,
   first find the instruction that caused it (CLAUDE.md, agents, skills, configs) and change that.
   The user rolls back the output and reruns the command. Edit output only when asked.
+- When an agent falls short, first make its goal clear: what its output is for and who uses it.
+  Add explicit lower-level rules only when a clear goal is not enough.
 
 ## Status
 
 - Bootstrap done: architecture, ADRs and the `solve` CLI with injected `readFile`; CI runs all
   checks.
 - `solve` gives each part a 10-second deadline, approved in `cmd/solve/review.md`.
-- Day 1 parts 1 and 2 done and approved. Next: `/aoc-day day02`.
+- Day 1 parts 1 and 2 done and approved. Day 2 part 1 done and approved.
+  Next: `/aoc-day day02 part2`.
 - Decisions: [decisions.md](decisions.md). To-dos: [todo.md](todo.md).

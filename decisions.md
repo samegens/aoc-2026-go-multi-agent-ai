@@ -76,3 +76,10 @@
   come from the user.** Part 1 is public; part 2 needs a login. A script keeps the examples
   verbatim, which a summarising web fetch doesn't. It fetches once and never overwrites
   `puzzle.md`, and its User-Agent names the tool without personal details.
+- **The po runs on Opus at medium effort, and is told why its Terms matter.** The coder and
+  reviewer name code after the Terms, so a missing or loosely worded term becomes a guessed name.
+  Stating that purpose, plus a self-check that every noun in the Rules is a defined term, guides
+  the po better than more rules would.
+- **When an agent falls short, fix its goal before adding rules.** An agent that knows what its
+  output is for and who uses it fills gaps the right way on days nobody foresaw. Lower-level rules
+  only cover the cases they name, so they come second, and only when a clear goal is not enough.
