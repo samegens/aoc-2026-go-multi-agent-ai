@@ -29,6 +29,9 @@ Tests:
 - Days return and test the shared errors in `internal/aocerr`, never a day-local sentinel.
   Before the first case, add each error from `## New errors` in `tests.md` to `internal/aocerr`,
   with its meaning as the doc comment. Never add an error that `tests.md` doesn't name.
+- Tests are for a human who checks each case against the puzzle by eye. Write multi-line inputs
+  as raw string literals, one row per line, exactly as the block in `tests.md`; the opening
+  backtick's newline is cut with `strings.TrimPrefix(…, "\n")`.
 - Each case keeps the name, input and expected result from `tests.md`. If a case looks wrong,
   stop and report it; never change or drop it.
 
