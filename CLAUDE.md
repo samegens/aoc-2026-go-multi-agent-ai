@@ -10,7 +10,8 @@ solve 07 internal/day07/input.txt   # prints part 1 and part 2
 
 - Never run sudo: ask the user to run it.
 - Never stage, commit or push.
-- Never fetch from or submit to adventofcode.com.
+- Never submit to adventofcode.com. Only `/aoc-day` step 0 fetches from it: the part 1 puzzle
+  page, once per day, never the input.
 - Never commit `input.txt` or `puzzle.md` (gitignored).
 - Write every file for a reader who never saw an earlier version: no change history in code,
   comments or docs ("was X", "now", "no longer", "did not exist when"). History belongs in Git.

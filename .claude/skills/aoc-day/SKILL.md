@@ -11,8 +11,10 @@ disable-model-invocation: true
 Day: `$day`. Part: `$part` (default `1` if empty). Folder: `internal/$day/`.
 Run each step with the named subagent. Pass the day, part and file paths, not context.
 
-0. Check that `internal/$day/puzzle.md` exists (with part 2 text for part 2).
-   If not, stop and ask the user.
+0. Check that `internal/$day/puzzle.md` exists (with part 2 text for part 2). If it is missing
+   and the part is 1, fetch it once:
+   `python3 -I .claude/skills/aoc-day/fetch_puzzle.py 2026 <day number> internal/$day/puzzle.md`.
+   If the part is 2 or the fetch fails, stop and ask the user.
 1. **po**: write or extend `spec.md` for this part.
 2. **tester**: write or extend `tests.md` for this part.
 3. **coder**: build this part with TDD from `tests.md`, one case at a time; register the day in
@@ -25,4 +27,4 @@ Run each step with the named subagent. Pass the day, part and file paths, not co
 6. Run `npx markdownlint-cli2@0.24.2 "**/*.md"` and fix any warnings in `internal/$day/*.md`.
 7. Report the answer, the review result and the files changed. Update todo.md.
 
-Never submit answers or fetch anything from adventofcode.com. Never stage or commit.
+Never submit answers; fetch from adventofcode.com only in step 0. Never stage or commit.

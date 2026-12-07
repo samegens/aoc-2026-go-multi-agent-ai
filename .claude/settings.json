@@ -4,8 +4,7 @@
       "Bash(sudo *)",
       "Bash(git add *)",
       "Bash(git commit *)",
-      "Bash(git push *)",
-      "WebFetch(domain:adventofcode.com)"
+      "Bash(git push *)"
     ]
   }
 }

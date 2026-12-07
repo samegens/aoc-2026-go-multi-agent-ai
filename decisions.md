@@ -58,3 +58,7 @@
   after it finishes, and the coder switches to a faster algorithm.
 - **The no-history rule lives in the project CLAUDE.md.** Every agent reads it first, so the rule
   holds for all output, not only for sessions that load the user's own instructions.
+- **`/aoc-day` fetches a missing part 1 puzzle text with `fetch_puzzle.py`; part 2 and the input
+  come from the user.** Part 1 is public; part 2 needs a login. A script keeps the examples
+  verbatim, which a summarising web fetch doesn't. It fetches once and never overwrites
+  `puzzle.md`, and its User-Agent names the tool without personal details.

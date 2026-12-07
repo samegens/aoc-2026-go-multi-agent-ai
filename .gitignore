@@ -4,3 +4,5 @@ internal/day*/puzzle.md
 
 bin/
 /solve
+
+__pycache__

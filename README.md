@@ -44,7 +44,8 @@ internal/dayNN/
 ### Guardrails
 
 - Agents never stage, commit or push: a human reviews every change.
-- Agents never fetch from or submit to adventofcode.com.
+- Agents never submit to adventofcode.com. `/aoc-day` fetches only a missing part 1 puzzle
+  text, once per day, as `aoc-2026-go-multi-agent-ai (puzzle fetcher)`.
 - CI runs golangci-lint, markdownlint, `go test -race ./...` and `go build ./...`.
 
 ## Usage
