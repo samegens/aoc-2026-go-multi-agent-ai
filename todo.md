@@ -11,6 +11,9 @@
 - [x] Day 2 part 2 with `/aoc-day day02 part2`.
 - [x] Day 3 part 1 with `/aoc-day day03 part1`.
 - [x] Day 3 part 2 with `/aoc-day day03 part2`.
+- [x] Day 4 part 1 with `/aoc-day day04 part1`.
+- [ ] Day 4 part 2 with `/aoc-day day04 part2`.
+- [ ] Day 4: `spec.md` doesn't say what an empty input gives; ask the po.
 
 ## Later
 
