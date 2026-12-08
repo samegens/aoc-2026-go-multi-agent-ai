@@ -91,3 +91,12 @@
 - **Command-query separation is a code convention in CLAUDE.md, not in the agent files.** Both
   the coder and the reviewer read CLAUDE.md's conventions, so one line covers both without copies
   that drift. A function that must report and change state says so in its name (`tryPrint`).
+- **Empty input is an error (`aocerr.ErrInvalidInput`) in every part.** A puzzle input is never
+  empty, so an empty one is most likely a user mistake, such as the wrong file; an answer like
+  `0` would hide it.
+- **The linter wins over the readability rule on tweaks.** When a check such as `prealloc` asks
+  for a preset capacity, the code follows it: linter issues get fixed, never suppressed, and the
+  CI runs the same checks.
+- **The po decides per puzzle whether a blank line is an error or valid input.** It depends on
+  the puzzle: a blank line can separate sections, or carry no meaning, or point to a broken file.
+  The spec states it in its input format, so the tester and coder don't guess.

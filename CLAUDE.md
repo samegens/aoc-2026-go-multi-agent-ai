@@ -48,6 +48,8 @@ go run ./cmd/solve 07 internal/day07/input.txt    # solve without building
 - Each day exports only `SolvePart1` and `SolvePart2`:
   `func(ctx context.Context, input string) (string, error)`.
   Errors come from `internal/aocerr`; the tester names new ones in `tests.md`, the coder adds them.
+- Empty input is an error (`aocerr.ErrInvalidInput`): a puzzle input is never empty, so an empty
+  one is a user mistake. The tester plans an empty-input case for each part.
 - Each part must finish within 10 seconds. Solvers check `ctx.Err()` in their loops, so the
   deadline stops a slow solution while it runs instead of after it finishes.
 - No upfront day design: it emerges through TDD. The architect only designs the system.
@@ -66,8 +68,9 @@ go run ./cmd/solve 07 internal/day07/input.txt    # solve without building
   whenever it reads just as well: `strings.Builder` over repeated `+=`, a map or set for lookups
   instead of a scan, a guard that skips work which cannot count, an algorithm whose complexity
   fits the input. Tweaks that hide meaning (preset capacity, values encoded as numbers, modulo
-  tricks) only when a timed run on the real input shows they are needed. Aim for about a second
-  per part, well within the 10-second limit.
+  tricks) only when a timed run on the real input shows they are needed, or when the linter
+  requires them (`prealloc` asks for preset capacity). The linter wins over this rule. Aim for
+  about a second per part, well within the 10-second limit.
 - Follow Effective Go and the Google Go Style Guide. Names: MixedCaps; upper case only to export.
   A function that does work starts with a verb, even when it returns a value (`parseDay`,
   `SolvePart1`); only cheap accessors are nouns, with no `Get` (`days`, `Owner`).
@@ -90,5 +93,5 @@ go run ./cmd/solve 07 internal/day07/input.txt    # solve without building
 - Bootstrap done: architecture, ADRs and the `solve` CLI with injected `readFile`; CI runs all
   checks.
 - `solve` gives each part a 10-second deadline, approved in `cmd/solve/review.md`.
-- Days 1 to 3, parts 1 and 2, done and approved. Day 4 part 1 done and approved.
+- Days 1 to 4, parts 1 and 2, done and approved.
 - Decisions: [decisions.md](decisions.md). To-dos: [todo.md](todo.md).

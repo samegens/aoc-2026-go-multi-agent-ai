@@ -16,7 +16,8 @@ Per part:
 - **Goal**: one or two sentences.
 - **Terms**: each puzzle noun the rules use, defined as the puzzle uses it, in the puzzle's words.
   Keep distinct things apart: a thing, its property and its kind are separate terms.
-- **Input format**: exact shape of the input.
+- **Input format**: exact shape of the input. Say whether a blank line is an error or valid input;
+  the puzzle decides, so use your best judgement of what it means.
 - **Rules**: numbered, unambiguous, using only the defined terms.
 - **Acceptance criteria**: each puzzle example as a fenced input block plus its exact expected answer.
   Copy examples verbatim; never invent answers.

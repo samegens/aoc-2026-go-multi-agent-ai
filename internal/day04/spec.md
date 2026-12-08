@@ -74,3 +74,62 @@ Per barcode, from the puzzle:
 
 - The last repetition may be partial: `rgb` prints `rgbrgbrgbr` (first barcode).
 - A barcode of only illegible colors still needs one instruction (`???` needs `1`).
+
+## Part 2
+
+### Part 2 goal
+
+Treat the whole list as "one barcode" and find "the fewest number of instructions required to
+reprint the single giant barcode".
+
+### Part 2 terms
+
+All part 1 terms apply, plus:
+
+- **Document** (the puzzle input): the text the Elves gave; it "wasn't a list of barcodes - it
+  was one barcode", with "random newlines" in it.
+- **Giant barcode**: "the actual, very long barcode" left after "removing all of the newlines"
+  in the document.
+
+### Part 2 input format
+
+Same as part 1: lines of the characters `r`, `o`, `y`, `g`, `b`, `v` and `?`, of varying
+lengths. A trailing newline is allowed.
+
+### Part 2 rules
+
+1. Remove all newlines from the document, joining its lines in order into the giant barcode.
+2. The answer is the required instructions of the giant barcode, by part 1 rules 1, 3, 4 and 5.
+
+### Part 2 acceptance criteria
+
+Input:
+
+```text
+rro??
+?g
+?g???
+??r?????
+??g?
+??
+yy?v?o
+???v
+b?g??
+?y??v?or
+????r?o
+??
+?????
+?r??v?r
+```
+
+Giant barcode:
+
+```text
+rro???g?g?????r???????g???yy?v?o???vb?g???y??v?or????r?o????????r??v?r
+```
+
+Expected answer: `16` (for example `rrovbrgogryybvro`)
+
+### Part 2 edge cases
+
+- Line breaks carry no meaning: a repetition of the instructions may span several lines.

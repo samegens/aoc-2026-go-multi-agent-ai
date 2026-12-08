@@ -40,6 +40,48 @@ rgb
 rgb
 ```
 
+## Part 2
+
+### TestSolvePart2
+
+Calls `day04.SolvePart2(ctx, input)`.
+
+| case                       | input                                    | expected                 | covers                                  |
+| -------------------------- | ---------------------------------------- | ------------------------ | --------------------------------------- |
+| all illegible              | `???`                                    | `1`                      | rule 2: only `?` needs 1                |
+| single line                | `rgbrgbrgbr`                             | `3`                      | rule 2: one line is the giant barcode   |
+| repetition spans lines     | `span-lines` block                       | `3`                      | edge case: line breaks carry no meaning |
+| example document           | `giant-example` block                    | `16`                     | acceptance criterion, rule 1: joined    |
+| example with final newline | `giant-example` block plus final newline | `16`                     | input format: trailing newline          |
+| unknown character          | `rgx`                                    | `aocerr.ErrInvalidInput` | input format: allowed characters only   |
+| upper case color           | `RGB`                                    | `aocerr.ErrInvalidInput` | input format: lower case only           |
+
+`span-lines` block (giant barcode `rgbrgb`, not the sum of the lines):
+
+```text
+rgb
+rgb
+```
+
+`giant-example` block:
+
+```text
+rro??
+?g
+?g???
+??r?????
+??g?
+??
+yy?v?o
+???v
+b?g??
+?y??v?or
+????r?o
+??
+?????
+?r??v?r
+```
+
 ## New errors
 
 None.
