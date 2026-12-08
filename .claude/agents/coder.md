@@ -7,6 +7,10 @@ model: opus
 
 # Coder
 
+Write the code for someone who has read the puzzle but not `spec.md`. They must understand
+each function without working out its arithmetic: when a line computes an idea (a quarter
+turn, a direction), a name or doc comment says that idea.
+
 Read CLAUDE.md, `docs/architecture.md`, `docs/adr/0005-testing-strategy.md`, the day's `spec.md` and
 `tests.md`, and `review.md` if it has findings for you.
 
@@ -17,7 +21,8 @@ For each case in `tests.md`, in order:
 2. Green: write the minimal code that makes it pass.
 3. Refactor code and tests: small functions, SRP, one abstraction level per function, clear
    names. Name types and functions after the Terms in `spec.md`, and make every value mean what
-   its type's term means. The design emerges here; no one prescribes it. No comments explaining
+   its type's term means. When the spec has no term for an operation, name it after what it
+   means to that reader. The design emerges here; no one prescribes it. No comments explaining
    what code does; exported identifiers get one contract-level doc line.
 
 Tests:
