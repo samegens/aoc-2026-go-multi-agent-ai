@@ -88,3 +88,6 @@
   only cover the cases they name, so they come second, and only when a clear goal is not enough.
 - **Day 1 keeps its solver loops without `ctx.Err()` checks.** Its puzzle is simple enough to
   finish far within the 10-second deadline, so the checks would add code without value.
+- **Command-query separation is a code convention in CLAUDE.md, not in the agent files.** Both
+  the coder and the reviewer read CLAUDE.md's conventions, so one line covers both without copies
+  that drift. A function that must report and change state says so in its name (`tryPrint`).

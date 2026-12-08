@@ -59,6 +59,8 @@ go run ./cmd/solve 07 internal/day07/input.txt    # solve without building
 - Model puzzle concepts as named types when a bare `int`, `string` or slice can't say what a value
   means (an encoding, a unit, an index). The type's doc comment says what a value means;
   operations on it become methods.
+- Command-query separation: a function either reports a value or changes state. One that must
+  do both says so in its name (`tryPrint`), as `TryLock` does.
 - Comments may explain what a value means or a non-obvious *why*, never what code does.
 - Balance readability and speed as an experienced Go developer would. Use the efficient idiom
   whenever it reads just as well: `strings.Builder` over repeated `+=`, a map or set for lookups
