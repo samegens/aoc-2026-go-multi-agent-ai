@@ -132,3 +132,120 @@ func TestSolvePart1(t *testing.T) {
 		})
 	}
 }
+
+const p2Aligned = `
+#...#
+.....
+.....
+.....
+#...#`
+
+const p2Tilted = `
+.#...
+....#
+.....
+#....
+...#.`
+
+const p2Diamond = `
+..#..
+.....
+#...#
+.....
+..#..`
+
+const p2Skewed = `
+....#..
+.......
+#......
+.......
+......#
+.......
+..#....`
+
+const p2Grid = `
+#..#..#
+.......
+.......
+#..#..#
+.......
+.......
+#..#..#`
+
+const p2Nested = `
+..#....
+....#..
+.#....#
+...#...
+#....#.
+..#....
+....#..`
+
+const p2Part1Tilted = `
+#.###
+.##.#
+##.##
+.#.#.
+.##.#`
+
+const p2Full = `
+#######
+#######
+#######
+#######
+#######
+#######
+#######`
+
+const p2InvalidChar = `
+#.x#
+....`
+
+const p2Ragged = `
+#..#
+...`
+
+func TestSolvePart2(t *testing.T) {
+	t.Parallel()
+
+	cases := []struct {
+		name    string
+		input   string
+		want    string
+		wantErr error
+	}{
+		{name: "grid-aligned square still counts", input: p2Aligned, want: "1"},
+		{name: "tilted square", input: p2Tilted, want: "1"},
+		{name: "diamond square", input: p2Diamond, want: "1"},
+		{name: "square with offsets (2, 4)", input: p2Skewed, want: "1"},
+		{name: "same square counts once", input: p2Aligned, want: "1"},
+		{name: "grid with aligned squares", input: p2Grid, want: "6"},
+		{name: "tilted squares nest", input: p2Nested, want: "6"},
+		{name: "part 1 map with tilted squares", input: p2Part1Tilted, want: "5"},
+		{name: "all trees", input: p2Full, want: "196"},
+		{name: "trailing newline allowed", input: p2Aligned + "\n", want: "1"},
+		{name: "unknown character", input: p2InvalidChar, wantErr: aocerr.ErrInvalidInput},
+		{name: "lines of unequal length", input: p2Ragged, wantErr: aocerr.ErrInvalidInput},
+	}
+
+	for _, tc := range cases {
+		t.Run(tc.name, func(t *testing.T) {
+			t.Parallel()
+
+			// Arrange
+			ctx := t.Context()
+			input := strings.TrimPrefix(tc.input, "\n")
+
+			// Act
+			got, err := day03.SolvePart2(ctx, input)
+
+			// Assert
+			if !errors.Is(err, tc.wantErr) {
+				t.Fatalf("SolvePart2() error = %v, want %v", err, tc.wantErr)
+			}
+			if got != tc.want {
+				t.Errorf("SolvePart2() = %q, want %q", got, tc.want)
+			}
+		})
+	}
+}

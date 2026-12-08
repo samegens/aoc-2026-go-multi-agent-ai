@@ -22,21 +22,35 @@ type position struct {
 	row, column int
 }
 
-// square is a grid-aligned square given by its top-left corner and its size: the number of
-// positions its side spans from one corner to the next.
-type square struct {
-	topLeft position
-	size    int
+// side is the step from one corner of a square to the next, in whole positions.
+type side struct {
+	rows, columns int
 }
 
-// SolvePart1 returns the number of squares the map contains.
+// square is four corners given by one corner and the side to the next corner; the following
+// sides each turn a quarter in the same direction.
+type square struct {
+	corner position
+	side   side
+}
+
+// SolvePart1 returns the number of grid-aligned squares the map contains.
 func SolvePart1(ctx context.Context, input string) (string, error) {
+	return solve(ctx, input, alignedSides)
+}
+
+// SolvePart2 returns the number of squares the map contains, of every rotation.
+func SolvePart2(ctx context.Context, input string) (string, error) {
+	return solve(ctx, input, sidesAtAnyRotation)
+}
+
+func solve(ctx context.Context, input string, sidesOf func(forestMap) []side) (string, error) {
 	forest, err := parseMap(input)
 	if err != nil {
 		return "", err
 	}
 
-	count, err := forest.countSquares(ctx)
+	count, err := forest.countSquares(ctx, sidesOf(forest))
 	if err != nil {
 		return "", err
 	}
@@ -44,9 +58,28 @@ func SolvePart1(ctx context.Context, input string) (string, error) {
 	return strconv.Itoa(count), nil
 }
 
-// SolvePart2 is not solved yet.
-func SolvePart2(_ context.Context, _ string) (string, error) {
-	return "", aocerr.ErrNotImplemented
+// alignedSides returns the first side of every grid-aligned square that fits the map: the top
+// side, from the top-left corner to the right.
+func alignedSides(m forestMap) []side {
+	var sides []side
+	for size := 1; size < m.width(); size++ {
+		sides = append(sides, side{rows: 0, columns: size})
+	}
+
+	return sides
+}
+
+// sidesAtAnyRotation returns, for every square that fits the map, the one side among its four
+// that points right, or down and right. Starting a square only from that side counts it once.
+func sidesAtAnyRotation(m forestMap) []side {
+	var sides []side
+	for rows := range m.height() {
+		for columns := 1; columns < m.width(); columns++ {
+			sides = append(sides, side{rows: rows, columns: columns})
+		}
+	}
+
+	return sides
 }
 
 func parseMap(input string) (forestMap, error) {
@@ -76,7 +109,7 @@ func isUnknownCell(r rune) bool {
 	return r != tree && r != ground
 }
 
-func (m forestMap) countSquares(ctx context.Context) (int, error) {
+func (m forestMap) countSquares(ctx context.Context, sides []side) (int, error) {
 	count := 0
 	for row := range m.height() {
 		err := ctx.Err()
@@ -84,18 +117,22 @@ func (m forestMap) countSquares(ctx context.Context) (int, error) {
 			return 0, fmt.Errorf("row %d: %w", row+1, err)
 		}
 		for column := range m.width() {
-			count += m.countSquaresAt(position{row: row, column: column})
+			count += m.countSquaresAt(position{row: row, column: column}, sides)
 		}
 	}
 
 	return count, nil
 }
 
-// countSquaresAt returns the number of squares with their top-left corner at topLeft.
-func (m forestMap) countSquaresAt(topLeft position) int {
+// countSquaresAt returns the number of squares that start at corner with one of the sides.
+func (m forestMap) countSquaresAt(corner position, sides []side) int {
+	if !m.hasTreeAt(corner) {
+		return 0
+	}
+
 	count := 0
-	for s := (square{topLeft: topLeft, size: 1}); m.contains(s.bottomRight()); s.size++ {
-		if m.hasTreesAt(s.corners()) {
+	for _, s := range sides {
+		if m.hasTreesAt(square{corner: corner, side: s}.corners()) {
 			count++
 		}
 	}
@@ -103,9 +140,9 @@ func (m forestMap) countSquaresAt(topLeft position) int {
 	return count
 }
 
-func (m forestMap) hasTreesAt(positions []position) bool {
-	for _, p := range positions {
-		if m[p.row][p.column] != tree {
+func (m forestMap) hasTreesAt(corners [4]position) bool {
+	for _, p := range corners {
+		if !m.hasTreeAt(p) {
 			return false
 		}
 	}
@@ -113,8 +150,12 @@ func (m forestMap) hasTreesAt(positions []position) bool {
 	return true
 }
 
+func (m forestMap) hasTreeAt(p position) bool {
+	return m.contains(p) && m[p.row][p.column] == tree
+}
+
 func (m forestMap) contains(p position) bool {
-	return p.row < m.height() && p.column < m.width()
+	return p.row >= 0 && p.row < m.height() && p.column >= 0 && p.column < m.width()
 }
 
 func (m forestMap) height() int {
@@ -125,15 +166,20 @@ func (m forestMap) width() int {
 	return len(m[0])
 }
 
-func (s square) corners() []position {
-	return []position{
-		s.topLeft,
-		{row: s.topLeft.row, column: s.topLeft.column + s.size},
-		{row: s.topLeft.row + s.size, column: s.topLeft.column},
-		s.bottomRight(),
-	}
+// corners returns the square's four corners in order around it.
+func (s square) corners() [4]position {
+	second := s.corner.step(s.side)
+	third := second.step(s.side.quarterTurn())
+
+	return [4]position{s.corner, second, third, s.corner.step(s.side.quarterTurn())}
 }
 
-func (s square) bottomRight() position {
-	return position{row: s.topLeft.row + s.size, column: s.topLeft.column + s.size}
+func (p position) step(s side) position {
+	return position{row: p.row + s.rows, column: p.column + s.columns}
+}
+
+// quarterTurn returns the next side of a square, turned a quarter clockwise on the map (right
+// becomes down).
+func (s side) quarterTurn() side {
+	return side{rows: s.columns, columns: -s.rows}
 }

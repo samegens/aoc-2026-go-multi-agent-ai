@@ -160,3 +160,148 @@ Expected answer: `30`
 - Tilted squares do not count, even when four trees form one (fourth example).
 - Squares of different sizes share corners and nest (the last two examples).
 - The map is much larger than the examples.
+
+## Part 2
+
+### Part 2 goal
+
+Count squares again, but now "include squares at any rotation": four trees at the four corners
+of a square whose sides may be tilted.
+
+### Part 2 terms
+
+Part 1 terms apply, except that a square need not be grid-aligned.
+
+- **Square**: four trees at the four corners of a square "at any rotation".
+- **Rotation**: the tilt of a square's sides relative to the map's rows and columns; a
+  grid-aligned square is a square with no rotation.
+- **Side**: the step from one corner to the next, given as a row offset and a column offset in
+  whole positions, not both 0.
+
+### Part 2 input format
+
+Same as part 1.
+
+### Part 2 rules
+
+1. A square is given by one corner at row `r`, column `c` and a side with row offset `dr` and
+   column offset `dc`. Its corners are, in order around the square, (`r`, `c`),
+   (`r+dr`, `c+dc`), (`r+dr+dc`, `c+dc-dr`) and (`r+dc`, `c-dr`).
+2. All four corners must lie on the map and all four must be trees.
+3. Only the corners matter: positions between or inside the corners may be trees or ground.
+4. A square is identified by its set of four corners: the same four corners reached from another
+   starting corner or side are the same square and count once.
+5. Squares may overlap and share trees; each distinct square counts once.
+6. The answer is the number of squares the map contains, of every rotation.
+
+### Part 2 acceptance criteria
+
+Input:
+
+```text
+#...#
+.....
+.....
+.....
+#...#
+```
+
+Expected answer: `1`
+
+Input:
+
+```text
+.#...
+....#
+.....
+#....
+...#.
+```
+
+Expected answer: `1`
+
+Input:
+
+```text
+..#..
+.....
+#...#
+.....
+..#..
+```
+
+Expected answer: `1`
+
+Input:
+
+```text
+....#..
+.......
+#......
+.......
+......#
+.......
+..#....
+```
+
+Expected answer: `1`
+
+Input:
+
+```text
+#..#..#
+.......
+.......
+#..#..#
+.......
+.......
+#..#..#
+```
+
+Expected answer: `6` (four small squares, a medium square and a large square)
+
+Input:
+
+```text
+..#....
+....#..
+.#....#
+...#...
+#....#.
+..#....
+....#..
+```
+
+Expected answer: `6` (four small squares, a medium square and a large square)
+
+Input:
+
+```text
+#.###
+.##.#
+##.##
+.#.#.
+.##.#
+```
+
+Expected answer: `5`
+
+Input:
+
+```text
+#######
+#######
+#######
+#######
+#######
+#######
+#######
+```
+
+Expected answer: `196`
+
+### Part 2 edge cases
+
+- Grid-aligned squares still count (first example).
+- The same map as part 1's fourth example gives `5` instead of `1`: tilted squares now count.
+- The map is much larger than the examples.
