@@ -19,12 +19,13 @@ Run each step with the named subagent. Pass the day, part and file paths, not co
    If the part is 2 or the fetch fails, stop and ask the user.
 1. **po**: write or extend `spec.md` for this part.
 2. **tester**: write or extend `tests.md` for this part.
-3. **coder**: build this part with TDD from `tests.md`, one case at a time; register the day in
+3. If `internal/dayNN/input.txt` is missing, ask the user for it and wait until it exists, so the
+   coder can time its solution on the real input.
+   **coder**: build this part with TDD from `tests.md`, one case at a time; register the day in
    `cmd/solve/days.go` if missing.
 4. **reviewer** → save its output to `internal/dayNN/review.md`. If not `APPROVED`,
    send the findings to **coder**, then run **reviewer** again. Max 2 loops; then stop and report.
-5. If `internal/dayNN/input.txt` is missing, stop and ask the user. Otherwise run
-   `go run ./cmd/solve NN internal/dayNN/input.txt` yourself. Each part must finish within
+5. Run `go run ./cmd/solve NN internal/dayNN/input.txt` yourself. Each part must finish within
    10 seconds; if one doesn't, send it to **coder** for a faster algorithm.
 6. Run `npx markdownlint-cli2@0.24.2 "**/*.md"` and fix any warnings in `internal/dayNN/*.md`.
 7. Report the answer, the review result and the files changed. Update todo.md.

@@ -46,6 +46,7 @@ with `%w`, no panics, no globals. Solvers check `ctx.Err()` in their loops and r
 if missing (one line).
 
 Fix linter issues; never use `//nolint`. Before finishing, run `golangci-lint fmt ./...`,
-`go test ./...` and `golangci-lint run ./...`; all must pass. If the day's `input.txt` exists,
-run `go run ./cmd/solve NN internal/dayNN/input.txt`: each part must finish within 10 seconds. If
-one doesn't, switch to a faster algorithm in a refactor step, keeping the tests green.
+`go test ./...` and `golangci-lint run ./...`; all must pass. Then run
+`go run ./cmd/solve NN internal/dayNN/input.txt`: each part must finish within 10 seconds. If
+one doesn't, switch to a faster algorithm in a refactor step, keeping the tests green. If the
+day's `input.txt` is missing, stop and report that you need it; never finish without this run.

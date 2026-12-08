@@ -100,3 +100,7 @@
 - **The po decides per puzzle whether a blank line is an error or valid input.** It depends on
   the puzzle: a blank line can separate sections, or carry no meaning, or point to a broken file.
   The spec states it in its input format, so the tester and coder don't guess.
+- **The coder always times its solution on the real input.** `/aoc-day` asks the user for a
+  missing `input.txt` and waits before it starts the coder, and the coder stops if the file is
+  still missing. Only the real input shows whether an algorithm is fast enough, so the coder must
+  not hand off code it never ran on it.
