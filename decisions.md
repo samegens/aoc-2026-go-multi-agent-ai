@@ -42,8 +42,11 @@
   section in the puzzle's words, the coder names types after it and the reviewer checks that each
   value means what its name says. A spec that blurs a thing with its property leads to code whose
   names mislead, even when the answer is right.
-- **Readability over speed tweaks unless the 10-second limit needs them.** AoC inputs are small;
-  preset capacities and number encodings make code harder to read and buy nothing.
+- **Balance readability and speed: efficient idioms by default, tweaks only when measured.**
+  An idiom that reads just as well (`strings.Builder`, a map lookup, a guard that skips work which
+  cannot count) costs nothing, so it is the default. Tweaks that hide meaning (preset capacities,
+  number encodings) pay off only when a timed run on the real input needs them; estimates proved
+  wrong both ways. About a second per part keeps a safe margin under the 10-second limit.
 - **The reviewer reads each function as someone new to the code.** Passing tests and lint say the
   code works, not that it reads well; a vague "clear names" check approved code that took working
   out.

@@ -60,8 +60,12 @@ go run ./cmd/solve 07 internal/day07/input.txt    # solve without building
   means (an encoding, a unit, an index). The type's doc comment says what a value means;
   operations on it become methods.
 - Comments may explain what a value means or a non-obvious *why*, never what code does.
-- Readability over speed: no tweaks (preset capacity, values encoded as numbers, modulo tricks)
-  unless the 10-second limit needs them.
+- Balance readability and speed as an experienced Go developer would. Use the efficient idiom
+  whenever it reads just as well: `strings.Builder` over repeated `+=`, a map or set for lookups
+  instead of a scan, a guard that skips work which cannot count, an algorithm whose complexity
+  fits the input. Tweaks that hide meaning (preset capacity, values encoded as numbers, modulo
+  tricks) only when a timed run on the real input shows they are needed. Aim for about a second
+  per part, well within the 10-second limit.
 - Follow Effective Go and the Google Go Style Guide. Names: MixedCaps; upper case only to export.
   A function that does work starts with a verb, even when it returns a value (`parseDay`,
   `SolvePart1`); only cheap accessors are nouns, with no `Get` (`days`, `Owner`).
@@ -84,5 +88,5 @@ go run ./cmd/solve 07 internal/day07/input.txt    # solve without building
 - Bootstrap done: architecture, ADRs and the `solve` CLI with injected `readFile`; CI runs all
   checks.
 - `solve` gives each part a 10-second deadline, approved in `cmd/solve/review.md`.
-- Days 1 and 2, parts 1 and 2, done and approved. Day 3 part 1 done and approved.
+- Days 1 to 3, parts 1 and 2, done and approved.
 - Decisions: [decisions.md](decisions.md). To-dos: [todo.md](todo.md).

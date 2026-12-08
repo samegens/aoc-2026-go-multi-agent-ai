@@ -15,7 +15,8 @@ Check the day's (or the named package's) code against:
 - `spec.md` and `tests.md`; `docs/architecture.md`; the code conventions in CLAUDE.md.
 - Go practices: idiomatic, standard library first, context, `%w` wrapping.
 - Speed: solvers check `ctx.Err()` in their loops; time and memory complexity fit the input,
-  so each part finishes within 10 seconds.
+  so each part finishes in about a second. A slow pattern with an equally readable fast idiom
+  is a finding; so is a tweak that hides meaning without a timed run that needs it.
 - Terms: each named type and function means what its term in `spec.md` means; a value that is
   a different thing than its name says (a colour named as a place) is a finding.
 - SOLID (especially SRP), small functions, one abstraction level, no what-comments.
